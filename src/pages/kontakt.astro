@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { contactSteps } from '../data/home';
+
+const calLink = import.meta.env.PUBLIC_CAL_LINK;
+---
+
+<Base
+  title="Контакт — Eddie & Alex"
+  description="Запазете безплатен анализ на растежа. 30–45 минути, без ангажимент."
+>
+  <Header />
+  <main id="main">
+    <PageHeader
+      eyebrow="Безплатен анализ"
+      lead="Запазете безплатен анализ на растежа. Ще разберем къде са най-големите ви възможности и дали можем реално да помогнем."
+    >
+      Нека поговорим за <span class="hl">бизнеса ви</span>.
+    </PageHeader>
+
+    <section class="section">
+      <div class="wrap flex flex-wrap items-start gap-14">
+        <div class="min-w-0 flex-[1_1_420px]">
+          <p class="eyebrow">Какво следва</p>
+          <ol class="mb-10 flex list-none flex-col gap-3 p-0">
+            {contactSteps.map((s, i) => (
+              <li class="card flex items-start gap-5">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-full border border-label font-extrabold text-label">{i + 1}</span>
+                <div><p class="t3">{s.title}</p><p class="p">{s.text}</p></div>
+              </li>
+            ))}
+          </ol>
+          {calLink ? (
+            <a href={`https://cal.com/${calLink}`} class="btn-ghost" target="_blank" rel="noopener">Или изберете час директно в календара →</a>
+          ) : (
+            <div class="placeholder h-[200px]">Календар за записване на час (Cal.com)</div>
+          )}
+          <p class="mt-8 text-muted">Предпочитате директно? <span class="text-soft">[Имейл] · [Телефон]</span></p>
+        </div>
+        <div class="min-w-0 flex-[1_1_440px]">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

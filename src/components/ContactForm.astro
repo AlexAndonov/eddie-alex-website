@@ -1,0 +1,60 @@
+---
+// Формата праща към Web3Forms. Ключът се задава в .env (PUBLIC_WEB3FORMS_KEY).
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY;
+const budgets = ['До €500', '€500 – €1 000', '€1 000 – €2 500', 'Над €2 500', 'Не съм сигурен'];
+---
+
+<form
+  class="card flex flex-col gap-[18px] bg-bg! p-7! md:p-9!"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  aria-label="Заявка за анализ"
+  data-contact-form
+>
+  <input type="hidden" name="access_key" value={key ?? ''} />
+  <input type="hidden" name="subject" value="Нова заявка за анализ — eddieandalex" />
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+  <label class="field">Име<input class="input" type="text" name="name" autocomplete="name" required /></label>
+  <label class="field">Телефон или имейл<input class="input" type="text" name="contact" required /></label>
+  <label class="field">С какво се занимава бизнесът ви?<input class="input" type="text" name="business" /></label>
+  <label class="field">Кое е най-голямото ви предизвикателство в момента?<textarea class="input" name="problem" rows="3"></textarea></label>
+  <label class="field">
+    Ориентировъчен бюджет
+    <select class="input" name="budget">
+      {budgets.map((b) => <option>{b}</option>)}
+    </select>
+  </label>
+
+  <button type="submit" class="btn w-full">Изпрати заявка <span aria-hidden="true">→</span></button>
+  <p class="text-center text-sm text-muted" data-form-status aria-live="polite">
+    {key ? 'Отговаряме до 24 часа в работни дни.' : 'Формата още не е свързана (липсва PUBLIC_WEB3FORMS_KEY).'}
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (!data.get('access_key')) {
+        status.textContent = 'Формата още не е свързана. Добавете PUBLIC_WEB3FORMS_KEY в .env.';
+        return;
+      }
+      status.textContent = 'Изпращаме…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          form.reset();
+          status.textContent = 'Благодарим! Ще се свържем с вас до 24 часа.';
+        } else {
+          status.textContent = 'Нещо се обърка. Опитайте отново или ни пишете директно.';
+        }
+      } catch {
+        status.textContent = 'Нямаме връзка със сървъра. Опитайте отново след малко.';
+      }
+    });
+  });
+</script>

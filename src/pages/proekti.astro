@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+---
+
+<Base
+  title="Проекти — Eddie & Alex"
+  description="Реални проекти: задачата, проучването, решенията и защо ги взехме."
+>
+  <Header />
+  <main id="main">
+    <PageHeader
+      eyebrow="Проекти"
+      lead="Показваме само реални проекти: каква беше задачата, какво проучихме и какви решения взехме. Резултати добавяме само когато имаме данни и разрешение от клиента."
+    >
+      Наша <span class="hl">работа</span>.
+    </PageHeader>
+    <ProjectsGrid />
+    <CtaBanner title="Искате вашият бизнес да е следващият?" />
+  </main>
+  <Footer />
+</Base>

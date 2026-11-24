@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { principles } from '../data/home';
+---
+
+<Base
+  title="За нас — Eddie & Alex"
+  description="Eddie и Alex: кои сме, как мислим и защо създадохме агенцията."
+>
+  <Header />
+  <main id="main">
+    <PageHeader eyebrow="За нас" lead="[2–3 изречения: кои сме, защо създадохме Eddie & Alex и накъде отиваме.]">
+      Не продаваме код. Продаваме <span class="hl">разбиране</span>.
+    </PageHeader>
+
+    <!-- ОСНОВАТЕЛИТЕ -->
+    <section class="section">
+      <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+        {['Eddie', 'Alex'].map((name) => (
+          <div class="card flex flex-col gap-5 p-6!">
+            <div class="placeholder aspect-[4/3]">Снимка — {name}</div>
+            <div>
+              <p class="text-2xl font-extrabold">{name}</p>
+              <p class="mt-1 text-muted">[Роля]</p>
+            </div>
+            <p class="p">[Кратко представяне: опит, с какво се занимава в агенцията и какво го мотивира.]</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ИСТОРИЯ -->
+    <section class="section">
+      <div class="wrap flex flex-wrap gap-14">
+        <div class="min-w-0 flex-[1_1_380px]">
+          <p class="eyebrow">Защо започнахме</p>
+          <h2 class="h2">[Заглавие за вашата история]</h2>
+        </div>
+        <div class="min-w-0 flex-[1_1_480px] space-y-5">
+          <p class="lead">[Как се запознахте и как стигнахте до идеята за агенцията.]</p>
+          <p class="lead">[Какъв проблем видяхте при малките бизнеси и защо решихте да го решавате.]</p>
+          <p class="lead">[Накъде отивате: от уебсайтове към цялостен растеж и маркетинг.]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРИНЦИПИ -->
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Как мислим</p>
+        <h2 class="h2">Принципите, по които работим.</h2>
+        <ol class="mt-14 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 p-0">
+          {principles.map((p, i) => (
+            <li class="card">
+              <p class="num mb-6">{String(i + 1).padStart(2, '0')}</p>
+              <p class="t3 mb-0!">{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <CtaBanner title="Искате да се запознаем?" />
+  </main>
+  <Footer />
+</Base>

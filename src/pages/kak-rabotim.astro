@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import Guarantee from '../components/sections/Guarantee.astro';
+import { processSteps, analysisSteps, faqProcess } from '../data/home';
+---
+
+<Base
+  title="Как работим — Eddie & Alex"
+  description="Проучване, стратегия, изпълнение и измерване. Започваме с безплатен анализ на растежа."
+>
+  <Header />
+  <main id="main">
+    <PageHeader
+      eyebrow="Как работим"
+      lead="Всеки проект минава през едни и същи 6 стъпки. Така знаете какво следва и какво получавате на всеки етап."
+    >
+      Не започваме с дизайна. Започваме с <span class="hl">бизнеса ви</span>.
+    </PageHeader>
+
+    <!-- ПРОЦЕС -->
+    <section class="section">
+      <div class="wrap">
+        <ol class="grid list-none grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3 p-0">
+          {processSteps.map((s, i) => (
+            <li class="card p-6!">
+              <p class="num mb-7">{String(i + 1).padStart(2, '0')}</p>
+              <p class="t3">{s.title}</p>
+              <p class="p">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- АНАЛИЗЪТ -->
+    <section id="analiz" class="section">
+      <div class="wrap flex flex-wrap gap-14">
+        <div class="min-w-0 flex-[1_1_400px]">
+          <p class="eyebrow">Безплатният анализ</p>
+          <h2 class="h2">45 минути, в които виждате бизнеса си <span class="hl">отстрани</span>.</h2>
+          <p class="lead mb-9">
+            Разглеждаме целия ви процес: от това как ви намират клиентите до това дали се връщат.
+            Казваме ви къде губите и къде е най-голямата възможност.
+          </p>
+          <a href="/kontakt" class="btn">Запази безплатен анализ <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="flex min-w-0 flex-[1_1_480px] list-none flex-col gap-3 p-0">
+          {analysisSteps.map((s, i) => {
+            const last = i === analysisSteps.length - 1;
+            return (
+              <li class:list={['card flex items-start gap-5', last && 'border-accent!']}>
+                <span class:list={[
+                  'flex size-11 shrink-0 items-center justify-center rounded-full font-extrabold',
+                  last ? 'bg-accent text-bg' : 'border border-label text-label',
+                ]}>{i + 1}</span>
+                <div><p class="t3">{s.title}</p><p class="p">{s.text}</p></div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+
+    <!-- „МОГА И С AI“ -->
+    <section class="section">
+      <div class="wrap flex max-w-[960px]! flex-col items-center text-center">
+        <p class="mb-6 text-[clamp(24px,3vw,32px)] leading-snug font-medium text-muted italic">„Мога да си направя сайт и сам, с AI.“</p>
+        <h2 class="h2 mb-8!">Може. И това е чудесно.</h2>
+        <p class="lead mb-5 max-w-[760px]">
+          AI прави създаването на сайт по-достъпно от всякога. Но сайтът е само една част. Трудното е да видите бизнеса си отстрани,
+          да решите как да представите услугите си, да изградите път, който води посетителя към контакт, и да настроите всичко технически.
+        </p>
+        <p class="lead max-w-[760px] font-semibold text-ink!">
+          Ние също ползваме AI, като инструмент. Вие ни плащате да поемем целия процес, за да не губите часове сами.
+        </p>
+      </div>
+    </section>
+
+    <div class="border-t border-line pt-[72px] md:pt-[120px]"></div>
+    <Guarantee />
+    <Faq items={faqProcess} title="Въпроси за процеса" />
+    <CtaBanner />
+  </main>
+  <Footer />
+</Base>

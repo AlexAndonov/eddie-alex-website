@@ -1,0 +1,32 @@
+---
+interface Props {
+  link?: boolean;
+}
+const { link = false } = Astro.props;
+const steps = ['Капаро [X]% при старт', 'Одобрявате дизайна', 'Плащате остатъка след одобрение'];
+---
+
+<section class="pb-[72px] md:pb-[120px]">
+  <div class="wrap">
+    <div class="flex flex-wrap items-center gap-12 rounded-3xl bg-cream p-[clamp(32px,6vw,80px)] text-brand">
+      <div class="min-w-0 flex-[1_1_520px]">
+        <p class="mb-4 text-sm font-extrabold tracking-[0.12em] text-brand">НАШАТА ГАРАНЦИЯ</p>
+        <h2 class="mb-[18px] text-[clamp(32px,4vw,52px)] leading-[1.05] font-black tracking-[-0.035em] text-brand">
+          Плащате, когато одобрите готовия сайт.
+        </h2>
+        <p class="max-w-[620px] text-lg leading-relaxed text-brand-text">
+          Започваме с капаро от [X]%. Ако в края не сте доволни, връщаме капарото.
+          Не искаме да получаваме пари за работа, която не ви върши работа.
+        </p>
+        {link && <a href="/kak-rabotim" class="mt-6 inline-block font-bold text-brand underline underline-offset-4">Как работим →</a>}
+      </div>
+      <ol class="flex min-w-0 flex-[0_1_300px] list-none flex-col gap-2.5 p-0">
+        {steps.map((s, i) => (
+          <li class="flex items-center gap-3.5 rounded-[14px] bg-brand px-5 py-[18px] text-cream">
+            <b class="text-xl text-accent">{i + 1}</b>{s}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

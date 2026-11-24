@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import Quiz from '../components/Quiz.astro';
+import Directions from '../components/sections/Directions.astro';
+import Packages from '../components/sections/Packages.astro';
+import { faqServices } from '../data/home';
+---
+
+<Base
+  title="Услуги — Eddie & Alex"
+  description="Изграждане на сайт, подобряване на резултатите и ускоряване на растежа. Пакети от €350."
+>
+  <Header />
+  <main id="main">
+    <PageHeader
+      eyebrow="Услуги"
+      lead="Сайт, маркетинг и системи, подбрани според това къде е бизнесът ви сега. Без излишни функции и без изненади в цената."
+    >
+      Решения за <span class="hl">всеки етап</span> на растежа.
+    </PageHeader>
+
+    <Directions />
+    <Packages />
+
+    <section class="section">
+      <div class="wrap flex flex-wrap items-center gap-14">
+        <div class="min-w-0 flex-[1_1_380px]">
+          <p class="eyebrow">Кое е за мен?</p>
+          <h2 class="h2">Не сте сигурни откъде да започнете?</h2>
+          <p class="lead">Отговорете на 5 кратки въпроса и ще ви кажем кое направление пасва на бизнеса ви в момента.</p>
+        </div>
+        <div class="min-w-0 flex-[1_1_480px]"><Quiz /></div>
+      </div>
+    </section>
+
+    <Faq items={faqServices} title="Въпроси за цени и услуги" />
+    <CtaBanner />
+  </main>
+  <Footer />
+</Base>

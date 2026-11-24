@@ -1,0 +1,20 @@
+---
+import { pillars } from '../../data/home';
+---
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Нашата рамка</p>
+    <h2 class="h2">Три неща движат растежа на всеки бизнес. Ако едно е слабо, то <span class="hl">спира всичко останало</span>.</h2>
+    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
+      {pillars.map((p, i) => (
+        <div class="card p-10!">
+          <p class="mb-12 text-[64px] leading-none font-black tracking-[-0.05em] text-ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <p class="mb-1 text-[13px] font-bold tracking-[0.12em] text-label">{p.label}</p>
+          <p class="mb-3 text-[30px] font-extrabold tracking-[-0.02em]">{p.title}</p>
+          <p class="p">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

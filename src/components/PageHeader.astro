@@ -1,0 +1,18 @@
+---
+// Заглавна част на вътрешните страници.
+interface Props {
+  eyebrow: string;
+  lead?: string;
+}
+const { eyebrow, lead } = Astro.props;
+---
+
+<section class="pt-[64px] pb-[56px] md:pt-[96px] md:pb-[80px]">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="mb-6 max-w-[960px] text-[clamp(40px,5.6vw,72px)] leading-[1.02] font-black tracking-[-0.045em]">
+      <slot />
+    </h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>

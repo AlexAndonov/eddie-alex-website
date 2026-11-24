@@ -1,0 +1,25 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+  title?: string;
+}
+const { items, title = 'Често задавани въпроси' } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap flex flex-wrap gap-14">
+    <div class="min-w-0 flex-[1_1_320px]"><p class="eyebrow">Въпроси</p><h2 class="h2">{title}</h2></div>
+    <div class="min-w-0 flex-[2_1_560px] border-t border-edge">
+      {items.map((f, i) => (
+        <details class="group border-b border-edge" open={i === 0}>
+          <summary class="flex cursor-pointer list-none justify-between gap-4 py-[26px] text-[19px] font-bold [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <span class="text-[26px] leading-none font-normal text-accent group-open:hidden" aria-hidden="true">+</span>
+            <span class="hidden text-[26px] leading-none font-normal text-accent group-open:inline" aria-hidden="true">–</span>
+          </summary>
+          <p class="mb-[26px] max-w-[680px] text-[17px] leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

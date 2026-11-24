@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Problems from '../components/sections/Problems.astro';
+import Pillars from '../components/sections/Pillars.astro';
+import Directions from '../components/sections/Directions.astro';
+import Guarantee from '../components/sections/Guarantee.astro';
+import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+---
+
+<Base>
+  <Header />
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="pt-[72px] pb-[80px] md:pt-[112px] md:pb-[120px]">
+      <div class="wrap flex flex-col items-center text-center">
+        <span class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-edge-strong px-4 py-2 text-sm font-semibold text-label">
+          <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
+          Стратегия · Уебсайтове · Маркетинг
+        </span>
+        <h1 class="mb-7 max-w-[1040px] text-[clamp(40px,6.4vw,84px)] leading-none font-black tracking-[-0.045em]">
+          Помагаме на бизнеса ви да <span class="hl">привлича, печели и задържа</span> клиенти.
+        </h1>
+        <p class="lead mb-10 max-w-[700px]">
+          Проучваме бизнеса ви, планираме как да представите услугите си и изграждаме сайта и маркетинга около тях.
+          Вие се занимавате с клиентите, ние поемаме целия процес.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3.5">
+          <a href="/kontakt" class="btn">Запази безплатен анализ на растежа <span aria-hidden="true">→</span></a>
+          <a href="/kak-rabotim#analiz" class="btn-ghost">Какво включва анализът?</a>
+        </div>
+        <div class="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-2 text-sm font-medium text-muted">
+          <span>30–45 минути</span><span>Без ангажимент</span><span>3 конкретни възможности за растеж</span>
+        </div>
+        <div class="placeholder mt-[72px] aspect-video w-full max-w-[980px] flex-col gap-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
+          <span class="flex size-[76px] items-center justify-center rounded-full bg-accent" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0c1812" /></svg>
+          </span>
+          Видео: Eddie и Alex за 60 секунди
+        </div>
+      </div>
+    </section>
+
+    <Problems />
+    <Pillars />
+    <Directions compact />
+    <ProjectsGrid teaser />
+    <div class="border-t border-line pt-[72px] md:pt-[120px]"></div>
+    <Guarantee link />
+    <CtaBanner />
+  </main>
+
+  <Footer />
+</Base>

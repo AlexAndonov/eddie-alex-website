@@ -1,0 +1,53 @@
+---
+// Build / Improve / Scale. compact = кратка версия за началната страница.
+import { directions, packages } from '../../data/home';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const buildPrices = packages.map((p) => ({ name: p.name, price: p.price }));
+---
+
+<section id="napravleniya" class="section">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">Какво правим</p>
+        <h2 class="h2">Започваме оттам, където е бизнесът ви сега.</h2>
+      </div>
+      {compact && <a href="/uslugi" class="btn-ghost mb-5">Всички услуги →</a>}
+    </div>
+    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
+      {directions.map((d) => (
+        <div class:list={['card flex flex-col gap-3.5', d.featured && 'border-accent!']}>
+          <p class:list={['text-[13px] font-extrabold tracking-[0.12em]', d.featured ? 'text-accent' : 'text-label']}>{d.label}</p>
+          <p class="text-[28px] font-extrabold tracking-[-0.02em]">{d.title}</p>
+          <p class="p">{d.text}</p>
+          {d.featured ? (
+            <>
+              <div class="mt-2 flex flex-col gap-2">
+                {buildPrices.map((b) => (
+                  <div class="flex justify-between gap-3 rounded-[10px] bg-bg px-4 py-3.5">
+                    <span class="font-semibold text-soft">{b.name}</span>
+                    <span class="font-extrabold">от {b.price}</span>
+                  </div>
+                ))}
+              </div>
+              <a href={compact ? '/uslugi#paketi' : '#paketi'} class="mt-1.5 font-bold text-accent">Сравни пакетите →</a>
+            </>
+          ) : (
+            <>
+              {!compact && (
+                <ul class="mt-2 flex list-none flex-col gap-2.5 p-0">
+                  {d.items?.map((it) => <li class="li">{it}</li>)}
+                </ul>
+              )}
+              <p class="mt-auto pt-3 font-bold text-label">По оферта след анализа</p>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

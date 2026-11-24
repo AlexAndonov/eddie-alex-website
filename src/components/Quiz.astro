@@ -1,0 +1,97 @@
+---
+import { quiz, quizResults } from '../data/home';
+---
+
+<div class="card p-7! md:p-9!" data-quiz>
+  <div data-quiz-steps>
+    {quiz.map((step, i) => (
+      <fieldset class:list={['m-0 border-0 p-0', i !== 0 && 'hidden']} data-step={i}>
+        <div class="mb-2.5 flex justify-between text-sm font-semibold text-muted">
+          <span>Въпрос {i + 1} от {quiz.length}</span>
+          <span>{Math.round(((i + 1) / quiz.length) * 100)}%</span>
+        </div>
+        <div class="mb-7 h-1.5 rounded-full bg-edge" aria-hidden="true">
+          <div class="h-1.5 rounded-full bg-accent" style={`width: ${((i + 1) / quiz.length) * 100}%`}></div>
+        </div>
+        <legend class="mb-5 p-0 text-[22px] font-bold">{step.q}</legend>
+        <div class="flex flex-col gap-2.5">
+          {step.options.map((opt) => (
+            <button
+              type="button"
+              class="cursor-pointer rounded-[10px] border border-edge-strong bg-bg px-[18px] py-4 text-left text-base font-medium text-ink transition-colors hover:border-label"
+              data-points={opt.points}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        {i > 0 && (
+          <button type="button" class="mt-5 cursor-pointer text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink" data-back>
+            ← Назад
+          </button>
+        )}
+      </fieldset>
+    ))}
+  </div>
+
+  <div class="hidden" data-quiz-result aria-live="polite">
+    {Object.entries(quizResults).map(([key, r]) => (
+      <div class="hidden" data-result={key}>
+        <p class="num mb-3">ПРЕПОРЪКА: {r.label}</p>
+        <p class="mb-3 text-[28px] leading-tight font-extrabold tracking-[-0.02em]">{r.title}</p>
+        <p class="p mb-6">{r.text}</p>
+      </div>
+    ))}
+    <p class="mb-6 text-sm text-muted">Резултатът е ориентировъчен. На безплатния анализ ще го уточним заедно.</p>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="/kontakt" class="btn">Запази безплатен анализ <span aria-hidden="true">→</span></a>
+      <button type="button" class="cursor-pointer text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink" data-restart>
+        Започни отначало
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const resultBox = root.querySelector<HTMLElement>('[data-quiz-result]')!;
+    const stepsBox = root.querySelector<HTMLElement>('[data-quiz-steps]')!;
+    let answers: string[] = [];
+
+    const show = (index: number) => {
+      steps.forEach((s, i) => s.classList.toggle('hidden', i !== index));
+      steps[index]?.querySelector<HTMLButtonElement>('button[data-points]')?.focus({ preventScroll: true });
+    };
+
+    const finish = () => {
+      const score: Record<string, number> = { build: 0, improve: 0, scale: 0 };
+      answers.forEach((a) => (score[a] += 1));
+      // При равенство печели по-ранното направление (build > improve > scale).
+      const winner = (['build', 'improve', 'scale'] as const).reduce((best, k) => (score[k] > score[best] ? k : best), 'build');
+      stepsBox.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+      resultBox.querySelectorAll<HTMLElement>('[data-result]').forEach((el) => {
+        el.classList.toggle('hidden', el.dataset.result !== winner);
+      });
+    };
+
+    steps.forEach((step, i) => {
+      step.querySelectorAll<HTMLButtonElement>('button[data-points]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          answers[i] = btn.dataset.points!;
+          if (i < steps.length - 1) show(i + 1);
+          else finish();
+        });
+      });
+      step.querySelector('[data-back]')?.addEventListener('click', () => show(i - 1));
+    });
+
+    root.querySelector('[data-restart]')?.addEventListener('click', () => {
+      answers = [];
+      resultBox.classList.add('hidden');
+      stepsBox.classList.remove('hidden');
+      show(0);
+    });
+  });
+</script>

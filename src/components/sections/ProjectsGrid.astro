@@ -1,0 +1,31 @@
+---
+import { projects } from '../../data/home';
+
+interface Props {
+  teaser?: boolean; // кратка версия за началната страница
+}
+const { teaser = false } = Astro.props;
+---
+
+<section class="section">
+  <div class="wrap">
+    {teaser && (
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div><p class="eyebrow">Проекти</p><h2 class="h2 mb-0!">Наша работа</h2></div>
+        <a href="/proekti" class="btn-ghost">Всички проекти →</a>
+      </div>
+    )}
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
+      {projects.map((p) => (
+        <article class="card overflow-hidden p-0!">
+          <div class="placeholder h-[280px] rounded-none! border-0! border-b! border-edge!">Скрийншот на проекта</div>
+          <div class="p-7">
+            <p class="mb-2 text-[13px] font-extrabold tracking-[0.1em] text-label uppercase">{p.niche}</p>
+            <p class="t3">{p.name}</p>
+            <p class="p">{p.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

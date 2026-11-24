@@ -1,0 +1,66 @@
+---
+import { nav } from '../data/home';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="/" class="flex items-center gap-2.5 text-[21px] font-black tracking-[-0.03em] text-ink no-underline">
+      <span class="size-3 rounded-full bg-accent" aria-hidden="true"></span>
+      Eddie &amp; Alex
+    </a>
+
+    <nav aria-label="Основна навигация" class="hidden gap-7 text-[15px] font-medium md:flex">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class="text-soft no-underline transition-colors hover:text-ink aria-[current=page]:text-accent"
+        >{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="/kontakt" class="btn px-[22px]! py-3! text-[15px]! hidden sm:inline-flex">Безплатен анализ</a>
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink md:hidden"
+        aria-label="Меню"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Мобилна навигация" class="wrap hidden flex-col gap-1 pb-5 md:hidden" data-menu>
+    {nav.map((item) => (
+      <a
+        href={item.href}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        class="rounded-lg px-2 py-3 text-lg font-semibold text-soft no-underline hover:text-ink aria-[current=page]:text-accent"
+      >{item.label}</a>
+    ))}
+    <a href="/kontakt" class="btn mt-2">Безплатен анализ</a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+</script>

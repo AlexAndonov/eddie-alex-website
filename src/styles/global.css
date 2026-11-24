@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Дизайн токени — Вариант 2Б (тъмен с лайм) */
+@theme {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+
+  --color-bg: #0c1812;        /* основен фон */
+  --color-deep: #08110c;      /* футър */
+  --color-surface: #12241a;   /* карти */
+  --color-raised: #183022;    /* открояващи се карти */
+  --color-line: #1a2f22;      /* разделители между секции */
+  --color-edge: #213a2b;      /* рамки на карти */
+  --color-edge-strong: #2e4a39;
+  --color-ghost: #1f3a2a;     /* декоративни големи цифри */
+
+  --color-ink: #f4f1e8;       /* основен текст (кремаво) */
+  --color-soft: #dce3dd;      /* второстепенен светъл текст */
+  --color-label: #c8d3cb;     /* етикети */
+  --color-muted: #aebbb2;     /* описания */
+
+  --color-accent: #c6f36b;    /* лайм — бутони и акценти */
+  --color-accent-hover: #d6fa8a;
+
+  --color-cream: #f4f1e8;
+  --color-brand: #1c3829;     /* тъмното зелено на бранда */
+  --color-brand-text: #34473b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-6;
+  }
+  .section {
+    @apply border-t border-line py-[72px] md:py-[120px];
+  }
+  .eyebrow {
+    @apply mb-5 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.1em] text-label;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply size-2 shrink-0 rounded-full bg-accent;
+  }
+  .h2 {
+    @apply mb-5 max-w-[840px] text-[clamp(32px,4vw,52px)] leading-[1.06] font-extrabold tracking-[-0.035em] text-ink;
+  }
+  .lead {
+    @apply max-w-[680px] text-[19px] leading-relaxed text-muted;
+  }
+  .hl {
+    @apply text-accent;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-[30px] py-[19px] text-[17px] font-extrabold text-bg no-underline transition-colors hover:bg-accent-hover;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-edge-strong px-[26px] py-[18px] text-base font-semibold text-ink no-underline transition-colors hover:border-label;
+  }
+  .card {
+    @apply rounded-[18px] border border-edge bg-surface p-6 md:p-8;
+  }
+  .placeholder {
+    @apply flex items-center justify-center rounded-[18px] border border-edge bg-[#162b1f] p-4 text-center text-[15px] font-semibold text-muted;
+  }
+  .num {
+    @apply text-sm font-extrabold tracking-[0.06em] text-accent;
+  }
+  .t3 {
+    @apply mb-2.5 text-[21px] leading-snug font-bold text-ink;
+  }
+  .p {
+    @apply text-base leading-relaxed text-muted;
+  }
+  .li {
+    @apply flex items-start gap-3 text-base leading-normal text-soft;
+  }
+  .li::before {
+    content: "";
+    @apply mt-[9px] size-1.5 shrink-0 rounded-full bg-label;
+  }
+  .field {
+    @apply flex flex-col gap-2 text-sm font-semibold text-soft;
+  }
+  .input {
+    @apply rounded-[10px] border border-edge-strong bg-bg px-4 py-3.5 text-base font-normal text-ink placeholder:text-muted/60;
+  }
+}
