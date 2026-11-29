@@ -1,7 +1,13 @@
 ---
 // Формата праща към Web3Forms. Ключът се задава в .env (PUBLIC_WEB3FORMS_KEY).
+// compact = кратка версия с 3 полета (за началната страница).
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 const key = import.meta.env.PUBLIC_WEB3FORMS_KEY;
 const budgets = ['До €500', '€500 – €1 000', '€1 000 – €2 500', 'Над €2 500', 'Не съм сигурен'];
+const source = compact ? 'начална страница' : 'страница Контакт';
 ---
 
 <form
@@ -12,21 +18,26 @@ const budgets = ['До €500', '€500 – €1 000', '€1 000 – €2 500', 
   data-contact-form
 >
   <input type="hidden" name="access_key" value={key ?? ''} />
-  <input type="hidden" name="subject" value="Нова заявка за анализ — eddieandalex" />
+  <input type="hidden" name="subject" value={`Нова заявка за анализ — ${source}`} />
+  <input type="hidden" name="from_page" value={source} />
   <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
 
   <label class="field">Име<input class="input" type="text" name="name" autocomplete="name" required /></label>
-  <label class="field">Телефон или имейл<input class="input" type="text" name="contact" required /></label>
-  <label class="field">С какво се занимава бизнесът ви?<input class="input" type="text" name="business" /></label>
-  <label class="field">Кое е най-голямото ви предизвикателство в момента?<textarea class="input" name="problem" rows="3"></textarea></label>
-  <label class="field">
-    Ориентировъчен бюджет
-    <select class="input" name="budget">
-      {budgets.map((b) => <option>{b}</option>)}
-    </select>
-  </label>
+  <label class="field">Телефон или имейл<input class="input" type="text" name="contact" autocomplete="email" required /></label>
+  <label class="field">С какво се занимава бизнесът ви?<input class="input" type="text" name="business" placeholder="Напр. фитнес студио, счетоводна кантора…" /></label>
+  {!compact && (
+    <>
+      <label class="field">Кое е най-голямото ви предизвикателство в момента?<textarea class="input" name="problem" rows="3"></textarea></label>
+      <label class="field">
+        Ориентировъчен бюджет
+        <select class="input" name="budget">
+          {budgets.map((b) => <option>{b}</option>)}
+        </select>
+      </label>
+    </>
+  )}
 
-  <button type="submit" class="btn w-full">Изпрати заявка <span aria-hidden="true">→</span></button>
+  <button type="submit" class="btn w-full">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></button>
   <p class="text-center text-sm text-muted" data-form-status aria-live="polite">
     {key ? 'Отговаряме до 24 часа в работни дни.' : 'Формата още не е свързана (липсва PUBLIC_WEB3FORMS_KEY).'}
   </p>

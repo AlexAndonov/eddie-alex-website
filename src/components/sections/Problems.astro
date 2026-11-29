@@ -1,19 +1,53 @@
 ---
-import { problems } from '../../data/home';
+// „Звучи ли ви познато?“ като разговор — точно като на безплатния анализ:
+// собственикът казва проблема си, ние отговаряме какво всъщност се случва.
+import { conversation } from '../../data/home';
 ---
 
-<section class="section">
+<section class="section overflow-hidden">
   <div class="wrap">
-    <p class="eyebrow">Звучи ли ви познато?</p>
-    <h2 class="h2">Повечето сайтове изглеждат добре. Малко от тях <span class="hl">носят клиенти</span>.</h2>
-    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
-      {problems.map((p, i) => (
-        <div class="card">
-          <p class="num mb-6">{String(i + 1).padStart(2, '0')}</p>
-          <p class="t3">{p.title}</p>
-          <p class="p">{p.text}</p>
-        </div>
+    <h2 class="h2 mx-auto max-w-[760px]! text-center">
+      Звучи ли ви <span class="hl">познато</span>?
+    </h2>
+    <p class="lead mx-auto text-center">Това чуваме най-често в първите пет минути на всеки разговор.</p>
+
+    <ol class="chat mx-auto mt-12 flex max-w-[820px] list-none flex-col gap-8 p-0 md:mt-14 md:gap-10">
+      {conversation.map((c, i) => (
+        <li class="flex flex-col gap-3" data-reveal style={`--i: 0`}>
+          <!-- Клиентът — вляво -->
+          <div class="flex items-end gap-3 md:max-w-[78%]">
+            <span class="hidden size-9 shrink-0 items-center justify-center rounded-full border border-edge-strong text-xs font-bold text-muted sm:flex" aria-hidden="true">Вие</span>
+            <p class="bubble-in rounded-[24px] rounded-bl-[6px] border border-edge-strong bg-surface px-6 py-4 text-[clamp(18px,1.8vw,22px)] leading-snug font-semibold tracking-[-0.015em] text-ink">
+              „{c.says}“
+            </p>
+          </div>
+          <!-- Ние — вдясно -->
+          <div class="flex items-end justify-end gap-3 self-end md:max-w-[72%]">
+            <p class="bubble-out rounded-[24px] rounded-br-[6px] bg-offwhite px-6 py-4 text-base leading-relaxed font-medium text-brand md:text-[17px]">
+              {c.reply}
+            </p>
+            <span class="hidden size-9 shrink-0 items-center justify-center rounded-full bg-offwhite text-[11px] font-black text-brand sm:flex" aria-hidden="true">E&amp;A</span>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
+
+    <p class="mt-12 text-center text-lg text-soft md:mt-14">
+      Точно това разглеждаме на <a href="/kak-rabotim#analiz" class="link">безплатния анализ</a>.
+    </p>
   </div>
 </section>
+
+<style>
+  /* Отговорът „пристига“ малко след въпроса — като в чат. */
+  :global(.js) .chat [data-reveal] .bubble-out {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transform-origin: bottom right;
+    transition: opacity 0.7s var(--ease-out-expo) 0.45s, transform 0.7s var(--ease-out-expo) 0.45s;
+  }
+  :global(.js) .chat [data-reveal].is-in .bubble-out {
+    opacity: 1;
+    transform: none;
+  }
+</style>

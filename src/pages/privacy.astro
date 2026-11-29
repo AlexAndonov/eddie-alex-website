@@ -1,19 +1,223 @@
 ---
+// Privacy Policy — DRAFT.
+// Written for GDPR, but this is not legal advice. Have it reviewed by a lawyer
+// once the business is registered, and update it whenever a new tool is added
+// (analytics, CRM, newsletter, payments…).
+//
+// TODO before launch: fill in the two founders' full names below.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const lastUpdated = '29 November 2026';
+const contactEmail = 'eddiealex.contact@gmail.com';
+const founders = '[Eddie — full name] and [Alex — full name]';
+
+const sections = [
+  { id: 'who', title: '1. Who we are' },
+  { id: 'data', title: '2. What data we collect' },
+  { id: 'why', title: '3. Why we use it' },
+  { id: 'sharing', title: '4. Who we share it with' },
+  { id: 'retention', title: '5. How long we keep it' },
+  { id: 'rights', title: '6. Your rights' },
+  { id: 'cookies', title: '7. Cookies' },
+  { id: 'other', title: '8. Security, children and changes' },
+];
 ---
 
-<Base title="Политика за поверителност — Eddie & Alex">
+<Base
+  lang="en"
+  title="Privacy Policy — Eddie & Alex"
+  description="How Eddie & Alex collects, uses and protects personal data submitted through this website."
+>
   <Header />
-  <main id="main" class="section">
-    <div class="wrap max-w-[760px]!">
-      <h1 class="h2">Политика за поверителност</h1>
-      <p class="lead">
-        [Текстът ще бъде добавен преди пускането на сайта: какви данни събира формата, как се ползват,
-        колко дълго се пазят, бисквитки и Google Analytics, и как да поискате изтриване.]
-      </p>
+  <main id="main" class="pt-[48px] pb-[72px] md:pt-[72px] md:pb-[104px]">
+    <div class="wrap grid gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20">
+      <!-- Table of contents -->
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <p class="mb-4 text-sm font-semibold text-muted">On this page</p>
+        <nav aria-label="Privacy policy sections">
+          <ol class="flex list-none flex-col gap-2.5 p-0 text-[15px]">
+            {sections.map((s) => (
+              <li><a href={`#${s.id}`} class="text-soft no-underline hover:text-ink">{s.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="policy max-w-[70ch]">
+        <h1 class="mb-4 text-[clamp(36px,4.6vw,56px)] leading-[1.04] font-black tracking-[-0.035em]">Privacy Policy</h1>
+        <p class="mb-12 text-sm text-muted">Last updated: {lastUpdated}</p>
+
+        <p class="lead">
+          This policy explains what personal data we collect when you use this website, why we collect it,
+          who we share it with and what rights you have. We keep it short and only collect what we need to talk to you.
+        </p>
+
+        <h2 id="who">1. Who we are</h2>
+        <p>
+          Eddie &amp; Alex is a web design and marketing service run by {founders}, based in Bulgaria.
+          We are not yet a registered company; we act together as the <strong>data controller</strong> for the personal data described here.
+        </p>
+        <p>
+          For anything related to your personal data, email us at <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+
+        <h2 id="data">2. What data we collect</h2>
+        <h3>When you fill in our contact form</h3>
+        <ul>
+          <li>Your name</li>
+          <li>Your phone number or email address</li>
+          <li>What your business does</li>
+          <li>Optionally: your main challenge and an indicative budget</li>
+          <li>The page you sent the form from</li>
+        </ul>
+        <h3>When you book a call in our calendar</h3>
+        <ul>
+          <li>Your name and email address</li>
+          <li>The date and time you choose, your time zone, and any notes you add</li>
+        </ul>
+        <h3>When you email or call us</h3>
+        <p>Your contact details and whatever you choose to tell us.</p>
+        <h3>Technical data</h3>
+        <p>
+          Like any website, our hosting provider automatically receives basic technical data when you visit,
+          such as your IP address, browser type and the pages requested. This is used to deliver the site and keep it secure.
+        </p>
+        <p>
+          We do <strong>not</strong> currently use analytics or advertising cookies. If we add them in the future,
+          we will ask for your consent first and update this policy.
+        </p>
+
+        <h2 id="why">3. Why we use it</h2>
+        <ul>
+          <li>
+            <strong>To reply to your enquiry and run the free growth analysis</strong> — this is a step you ask us to take
+            before a possible contract (GDPR Art. 6(1)(b)).
+          </li>
+          <li>
+            <strong>To follow up on an enquiry and keep records of our conversations</strong> — our legitimate interest
+            in running our business (Art. 6(1)(f)).
+          </li>
+          <li>
+            <strong>To keep the website working and secure</strong> — our legitimate interest (Art. 6(1)(f)).
+          </li>
+          <li>
+            <strong>Analytics, if we ever add it</strong> — only with your consent (Art. 6(1)(a)), which you can withdraw at any time.
+          </li>
+        </ul>
+        <p>We never sell your data and we do not use it for automated decision-making or profiling.</p>
+
+        <h2 id="sharing">4. Who we share it with</h2>
+        <p>We use a few trusted service providers who process data on our behalf:</p>
+        <ul>
+          <li><strong>Web3Forms</strong> — delivers contact form submissions to our inbox.</li>
+          <li><strong>Cal.com</strong> — powers the booking calendar.</li>
+          <li><strong>Google</strong> — our email (Gmail), calendar and video calls (Google Meet).</li>
+          <li><strong>Our hosting provider</strong> — serves this website.</li>
+        </ul>
+        <p>
+          Some of these providers may process data outside the European Economic Area. Where that happens,
+          we rely on the safeguards they provide, such as the EU Standard Contractual Clauses or the EU–US Data Privacy Framework.
+        </p>
+        <p>We may also disclose data if we are legally required to do so.</p>
+
+        <h2 id="retention">5. How long we keep it</h2>
+        <ul>
+          <li><strong>Enquiries and bookings that don't lead to a project:</strong> up to 12 months, then deleted.</li>
+          <li><strong>Clients:</strong> for the duration of our work together, and afterwards only as long as the law requires (for example, for accounting).</li>
+        </ul>
+
+        <h2 id="rights">6. Your rights</h2>
+        <p>Under the GDPR you have the right to:</p>
+        <ul>
+          <li>access the personal data we hold about you;</li>
+          <li>have it corrected if it is wrong;</li>
+          <li>have it deleted;</li>
+          <li>restrict or object to how we use it;</li>
+          <li>receive it in a portable format;</li>
+          <li>withdraw consent at any time, where we rely on consent.</li>
+        </ul>
+        <p>
+          To use any of these rights, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. We will reply within one month.
+        </p>
+        <p>
+          You can also complain to the Bulgarian data protection authority, the
+          <a href="https://www.cpdp.bg/en/" target="_blank" rel="noopener">Commission for Personal Data Protection (CPDP)</a>,
+          or to the authority in the EU country where you live.
+        </p>
+
+        <h2 id="cookies">7. Cookies</h2>
+        <p>
+          This website itself does not set tracking cookies. Our fonts are hosted on our own server, so loading the page
+          does not send your data to font providers.
+        </p>
+        <p>
+          The booking calendar on our <a href="/kontakt">contact page</a> is provided by Cal.com and may set cookies
+          that are needed for it to work. You can avoid this by contacting us through the form or by email instead.
+        </p>
+
+        <h2 id="other">8. Security, children and changes</h2>
+        <p>
+          We take reasonable steps to protect your data, including secure (HTTPS) connections and limiting access to the two of us.
+        </p>
+        <p>This website is not intended for children under 16, and we do not knowingly collect their data.</p>
+        <p>
+          If we change this policy, we will update the date at the top of this page. Significant changes will be made clear on the website.
+        </p>
+      </article>
     </div>
   </main>
   <Footer />
 </Base>
+
+<style>
+  .policy :global(h2) {
+    margin: 3.5rem 0 1rem;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    scroll-margin-top: 96px;
+  }
+  .policy :global(h3) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .policy :global(p),
+  .policy :global(li) {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-soft);
+  }
+  .policy :global(p) {
+    margin: 0 0 1rem;
+  }
+  .policy :global(ul) {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .policy :global(li) {
+    margin-bottom: 0.4rem;
+  }
+  .policy :global(li::marker) {
+    color: var(--color-mint);
+  }
+  .policy :global(strong) {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .policy :global(a) {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-edge-strong);
+    text-underline-offset: 0.25em;
+  }
+  .policy :global(a:hover) {
+    text-decoration-color: var(--color-mint);
+  }
+</style>

@@ -5,50 +5,57 @@ import Footer from '../components/Footer.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import Problems from '../components/sections/Problems.astro';
 import Pillars from '../components/sections/Pillars.astro';
-import Directions from '../components/sections/Directions.astro';
+import ServicesRows from '../components/sections/ServicesRows.astro';
 import Guarantee from '../components/sections/Guarantee.astro';
 import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+
+const promises = ['30–45 минути разговор', 'Без ангажимент', 'Писмено резюме с 3 възможности'];
 ---
 
 <Base>
   <Header />
 
   <main id="main">
-    <!-- HERO -->
-    <section class="pt-[72px] pb-[80px] md:pt-[112px] md:pb-[120px]">
-      <div class="wrap flex flex-col items-center text-center">
-        <span class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-edge-strong px-4 py-2 text-sm font-semibold text-label">
-          <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
-          Стратегия · Уебсайтове · Маркетинг
-        </span>
-        <h1 class="mb-7 max-w-[1040px] text-[clamp(40px,6.4vw,84px)] leading-none font-black tracking-[-0.045em]">
-          Помагаме на бизнеса ви да <span class="hl">привлича, печели и задържа</span> клиенти.
-        </h1>
-        <p class="lead mb-10 max-w-[700px]">
-          Проучваме бизнеса ви, планираме как да представите услугите си и изграждаме сайта и маркетинга около тях.
-          Вие се занимавате с клиентите, ние поемаме целия процес.
-        </p>
-        <div class="flex flex-wrap justify-center gap-3.5">
-          <a href="/kontakt" class="btn">Запази безплатен анализ на растежа <span aria-hidden="true">→</span></a>
-          <a href="/kak-rabotim#analiz" class="btn-ghost">Какво включва анализът?</a>
+    <!-- HERO: асиметричен — текст вляво, вие двамата вдясно -->
+    <section class="overflow-hidden pt-10 pb-[64px] md:pt-14 md:pb-[88px]">
+      <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <h1 class="mb-6 text-[clamp(36px,4.4vw,60px)] leading-[1.04] font-black tracking-[-0.035em]" data-intro style="--i: 0">
+            Помагаме на бизнеса ви да <span class="hl">привлича, печели и задържа</span> клиенти.
+          </h1>
+          <p class="lead mb-8 max-w-[540px]" data-intro style="--i: 1">
+            Проучваме бизнеса ви, планираме как да представите услугите си и изграждаме сайта и маркетинга около тях.
+            Вие се занимавате с клиентите, ние поемаме целия процес.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-5" data-intro style="--i: 2">
+            <a href="/kontakt" class="btn">Безплатен анализ на растежа <span class="arrow" aria-hidden="true">→</span></a>
+            <a href="/kak-rabotim#analiz" class="link">Какво включва анализът?</a>
+          </div>
+          <ul class="mt-10 flex list-none flex-wrap gap-x-6 gap-y-3 border-t border-edge p-0 pt-5 text-sm font-medium text-muted" data-intro style="--i: 3">
+            {promises.map((p) => (
+              <li class="flex items-center gap-2.5">
+                <svg class="size-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div class="mt-7 flex flex-wrap justify-center gap-x-7 gap-y-2 text-sm font-medium text-muted">
-          <span>30–45 минути</span><span>Без ангажимент</span><span>3 конкретни възможности за растеж</span>
-        </div>
-        <div class="placeholder mt-[72px] aspect-video w-full max-w-[980px] flex-col gap-4 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
-          <span class="flex size-[76px] items-center justify-center rounded-full bg-accent" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0c1812" /></svg>
-          </span>
-          Видео: Eddie и Alex за 60 секунди
-        </div>
+
+        <!-- Обща снимка на Eddie и Alex. Когато е готова: сложете я в src/assets и сменете placeholder-а с <Image />. -->
+        <figure class="relative mx-auto w-full max-w-[420px] lg:mr-0 lg:max-w-[min(100%,50vh)]" data-intro style="--i: 2">
+          <div class="placeholder aspect-[4/5] rounded-[28px]! shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)]">Снимка — Eddie и Alex</div>
+          <figcaption class="absolute -bottom-6 -left-4 max-w-[260px] rounded-2xl border border-edge-strong bg-raised p-5 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.7)] md:-left-10">
+            <p class="text-[15px] font-bold text-ink">Eddie &amp; Alex</p>
+            <p class="mt-1 text-sm leading-snug text-muted">Работите директно с нас двамата — без посредници.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <Problems />
     <Pillars />
-    <Directions compact />
+    <ServicesRows />
     <ProjectsGrid teaser />
-    <div class="border-t border-line pt-[72px] md:pt-[120px]"></div>
     <Guarantee link />
     <CtaBanner />
   </main>

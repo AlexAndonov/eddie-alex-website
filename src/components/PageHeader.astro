@@ -1,18 +1,16 @@
 ---
-// Заглавна част на вътрешните страници.
+// Заглавна част на вътрешните страници — същият стил и входна анимация като Hero-то на началната.
 interface Props {
-  eyebrow: string;
   lead?: string;
 }
-const { eyebrow, lead } = Astro.props;
+const { lead } = Astro.props;
 ---
 
-<section class="pt-[64px] pb-[56px] md:pt-[96px] md:pb-[80px]">
+<section class="pt-10 pb-[48px] md:pt-14 md:pb-[64px]">
   <div class="wrap">
-    <p class="eyebrow">{eyebrow}</p>
-    <h1 class="mb-6 max-w-[960px] text-[clamp(40px,5.6vw,72px)] leading-[1.02] font-black tracking-[-0.045em]">
+    <h1 class="mb-6 max-w-[960px] text-[clamp(36px,4.4vw,60px)] leading-[1.04] font-black tracking-[-0.035em]" data-intro style="--i: 0">
       <slot />
     </h1>
-    {lead && <p class="lead">{lead}</p>}
+    {lead && <p class="lead" data-intro style="--i: 1">{lead}</p>}
   </div>
 </section>

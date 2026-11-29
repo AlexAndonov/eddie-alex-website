@@ -10,17 +10,13 @@ const {
 } = Astro.props;
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="flex flex-wrap items-center justify-between gap-10 rounded-3xl border border-edge bg-surface p-[clamp(28px,5vw,64px)]">
-      <div class="min-w-0 flex-[1_1_480px]">
-        <h2 class="h2">{title}</h2>
-        <p class="lead">{text}</p>
-      </div>
-      <div class="flex flex-col items-start gap-3">
-        <a href="/kontakt" class="btn">Запази безплатен анализ <span aria-hidden="true">→</span></a>
-        <span class="text-sm text-muted">30–45 минути · Без ангажимент</span>
-      </div>
+<section class="border-t border-line py-[72px] md:py-[104px]">
+  <div class="wrap flex flex-col items-center gap-8 text-center md:gap-10">
+    <h2 class="display max-w-[18ch] text-balance">{title}</h2>
+    <div class="flex flex-col items-center gap-6">
+      <p class="lead mx-auto">{text}</p>
+      <a href="/kontakt" class="btn">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="text-sm text-muted">30–45 минути · Без ангажимент · Писмено резюме след разговора</p>
     </div>
   </div>
 </section>

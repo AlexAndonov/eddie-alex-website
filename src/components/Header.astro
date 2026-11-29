@@ -6,9 +6,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-  <div class="wrap flex items-center justify-between gap-4 py-4">
+  <div class="wrap flex items-center justify-between gap-4 py-3">
     <a href="/" class="flex items-center gap-2.5 text-[21px] font-black tracking-[-0.03em] text-ink no-underline">
-      <span class="size-3 rounded-full bg-accent" aria-hidden="true"></span>
+      <span class="size-3 rounded-full bg-mint" aria-hidden="true"></span>
       Eddie &amp; Alex
     </a>
 
@@ -17,7 +17,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
         <a
           href={item.href}
           aria-current={isActive(item.href) ? 'page' : undefined}
-          class="text-soft no-underline transition-colors hover:text-ink aria-[current=page]:text-accent"
+          class="text-soft no-underline transition-colors hover:text-ink aria-[current=page]:text-mint"
         >{item.label}</a>
       ))}
     </nav>
@@ -44,7 +44,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       <a
         href={item.href}
         aria-current={isActive(item.href) ? 'page' : undefined}
-        class="rounded-lg px-2 py-3 text-lg font-semibold text-soft no-underline hover:text-ink aria-[current=page]:text-accent"
+        class="rounded-lg px-2 py-3 text-lg font-semibold text-soft no-underline hover:text-ink aria-[current=page]:text-mint"
       >{item.label}</a>
     ))}
     <a href="/kontakt" class="btn mt-2">Безплатен анализ</a>

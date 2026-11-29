@@ -18,16 +18,22 @@
   --color-label: #c8d3cb;     /* етикети */
   --color-muted: #aebbb2;     /* описания */
 
-  --color-accent: #c6f36b;    /* лайм — бутони и акценти */
+  --color-accent: #c6f36b;    /* лайм — САМО бутони за действие */
   --color-accent-hover: #d6fa8a;
+  --color-mint: #bfe3c9;      /* мента — дребни акценти (отметки, точки) */
+  --color-hl: #ffffff;        /* подчертани думи в заглавията — чисто бяло (останалото е кремаво #f4f1e8) */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --color-cream: #f4f1e8;
+  --color-offwhite: #f2f2ee;  /* мръсно бяло — балончетата в „Звучи ли ви познато?“ */
   --color-brand: #1c3829;     /* тъмното зелено на бранда */
   --color-brand-text: #34473b;
 }
 
 @layer base {
   html {
+    color-scheme: only dark;
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
   }
@@ -35,11 +41,69 @@
     @apply bg-bg text-ink font-sans antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-bg);
+  }
+  html {
+    caret-color: var(--color-mint);
+    scrollbar-color: var(--color-edge-strong) var(--color-deep);
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Появяване при скрол: съдържанието е видимо по подразбиране,
+   анимира се само когато JS е добавил .js на <html>. */
+@layer utilities {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+    transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo), filter 0.9s var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* Входна анимация на Hero-то: тръгва веднага при зареждане, без да чака скрол. */
+  .js [data-intro] {
+    animation: intro 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+}
+
+@keyframes intro {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
 
@@ -48,29 +112,53 @@
     @apply mx-auto w-full max-w-[1200px] px-6;
   }
   .section {
-    @apply border-t border-line py-[72px] md:py-[120px];
+    @apply border-t border-line py-[64px] md:py-[96px];
   }
   .eyebrow {
     @apply mb-5 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.1em] text-label;
   }
   .eyebrow::before {
     content: "";
-    @apply size-2 shrink-0 rounded-full bg-accent;
+    @apply size-2 shrink-0 rounded-full bg-mint;
   }
   .h2 {
-    @apply mb-5 max-w-[840px] text-[clamp(32px,4vw,52px)] leading-[1.06] font-extrabold tracking-[-0.035em] text-ink;
+    @apply mb-5 max-w-[840px] text-[clamp(30px,3.3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink;
+  }
+  .display {
+    @apply text-[clamp(40px,5.4vw,76px)] leading-[1] font-black tracking-[-0.04em];
   }
   .lead {
-    @apply max-w-[680px] text-[19px] leading-relaxed text-muted;
+    @apply max-w-[640px] text-[17px] leading-relaxed text-muted md:text-[18px];
   }
+  /* Подчертани думи: чисто бяло, удебелени. За да изпъкнат, останалата част
+     от заглавие с подчертана дума е в по-приглушен светъл тон. */
   .hl {
-    @apply text-accent;
+    @apply font-black text-hl;
+  }
+  :is(h1, h2):has(.hl) {
+    color: var(--color-label);
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-[30px] py-[19px] text-[17px] font-extrabold text-bg no-underline transition-colors hover:bg-accent-hover;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-[26px] py-[16px] text-base font-extrabold text-bg no-underline;
+    box-shadow: 0 10px 30px -12px rgb(198 243 107 / 0.45);
+    transition: background-color 0.25s, transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo);
+  }
+  .btn:hover {
+    @apply bg-accent-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -14px rgb(198 243 107 / 0.55);
+  }
+  .btn .arrow {
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2.5 rounded-full border border-edge-strong px-[26px] py-[18px] text-base font-semibold text-ink no-underline transition-colors hover:border-label;
+    @apply inline-flex items-center gap-2.5 rounded-full border border-edge-strong px-[22px] py-[15px] text-[15px] font-semibold text-ink no-underline transition-colors hover:border-label;
+  }
+  .link {
+    @apply font-semibold text-ink underline decoration-edge-strong underline-offset-[0.3em] transition-colors hover:decoration-mint;
   }
   .card {
     @apply rounded-[18px] border border-edge bg-surface p-6 md:p-8;
@@ -79,7 +167,7 @@
     @apply flex items-center justify-center rounded-[18px] border border-edge bg-[#162b1f] p-4 text-center text-[15px] font-semibold text-muted;
   }
   .num {
-    @apply text-sm font-extrabold tracking-[0.06em] text-accent;
+    @apply text-sm font-extrabold tracking-[0.06em] text-mint;
   }
   .t3 {
     @apply mb-2.5 text-[21px] leading-snug font-bold text-ink;

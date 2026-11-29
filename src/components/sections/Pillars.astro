@@ -1,20 +1,42 @@
 ---
+// Трите стълба като свързан поток: Привличане → Превръщане → Задържане.
+// Линията отгоре се „изчертава“ веднъж, когато секцията влезе в екрана.
 import { pillars } from '../../data/home';
 ---
 
-<section class="section">
+<section class="border-t border-line bg-surface py-[64px] md:py-[96px]">
   <div class="wrap">
-    <p class="eyebrow">Нашата рамка</p>
-    <h2 class="h2">Три неща движат растежа на всеки бизнес. Ако едно е слабо, то <span class="hl">спира всичко останало</span>.</h2>
-    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
-      {pillars.map((p, i) => (
-        <div class="card p-10!">
-          <p class="mb-12 text-[64px] leading-none font-black tracking-[-0.05em] text-ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-          <p class="mb-1 text-[13px] font-bold tracking-[0.12em] text-label">{p.label}</p>
-          <p class="mb-3 text-[30px] font-extrabold tracking-[-0.02em]">{p.title}</p>
-          <p class="p">{p.text}</p>
-        </div>
-      ))}
+    <h2 class="h2 max-w-[900px]!">
+      Три неща движат растежа на всеки бизнес. Ако едно е слабо, <span class="hl">спира всичко останало</span>.
+    </h2>
+
+    <div class="relative mt-12 md:mt-16" data-reveal>
+      <div class="pillar-line absolute top-[7px] right-0 left-0 hidden h-px bg-edge-strong md:block" aria-hidden="true">
+        <span class="block h-px origin-left bg-mint"></span>
+      </div>
+      <ol class="grid list-none gap-12 p-0 md:grid-cols-3 md:gap-10">
+        {pillars.map((p, i) => (
+          <li class="relative">
+            <span class="relative z-10 mb-8 hidden size-[15px] rounded-full border-2 border-mint bg-surface md:block" aria-hidden="true"></span>
+            <p class="mb-3 text-sm font-semibold text-muted">Стъпка {i + 1} от 3</p>
+            <p class="mb-4 text-[clamp(28px,2.8vw,38px)] leading-none font-extrabold tracking-[-0.035em]">{p.title}</p>
+            <p class="p max-w-[34ch]">{p.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>
+
+<style>
+  .pillar-line span {
+    transform: scaleX(1);
+  }
+  :global(.js) [data-reveal] .pillar-line span {
+    transform: scaleX(0);
+    transition: transform 1.6s var(--ease-out-expo) 0.2s;
+  }
+  :global(.js) [data-reveal].is-in .pillar-line span {
+    transform: scaleX(1);
+  }
+</style>
