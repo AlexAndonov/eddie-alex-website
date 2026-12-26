@@ -1,0 +1,24 @@
+---
+// Превключвател EN / BG: отваря същата страница на другия език.
+import { locales, pathFor, routeFromPath, toLocale, ui } from '../i18n';
+
+const current = toLocale(Astro.currentLocale);
+const route = routeFromPath(Astro.url.pathname) ?? 'home';
+const names = { en: 'English', bg: 'Български' };
+---
+
+<div class="flex items-center text-sm font-semibold" role="group" aria-label={ui[current].language}>
+  {locales.map((l, i) => (
+    <>
+      {i > 0 && <span class="h-3.5 w-px bg-edge-strong" aria-hidden="true"></span>}
+      <a
+        href={pathFor(route, l)}
+        hreflang={l}
+        lang={l}
+        aria-label={names[l]}
+        aria-current={l === current ? 'true' : undefined}
+        class="inline-flex h-11 min-w-9 items-center justify-center px-2 text-muted no-underline transition-colors hover:text-ink aria-[current=true]:text-ink"
+      >{l.toUpperCase()}</a>
+    </>
+  ))}
+</div>

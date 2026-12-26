@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { linker, toLocale, ui } from '../i18n';
+import { checklist } from '../i18n/checklist';
+
+const locale = toLocale(Astro.currentLocale);
+const to = linker(locale);
+const t = checklist[locale];
+---
+
+<Base title={t.meta.title} description={t.meta.description}>
+  <Header />
+  <main id="main">
+    <PageHeader lead={t.lead}>{t.title}</PageHeader>
+
+    <section class="pb-[64px] md:pb-[88px]">
+      <div class="wrap">
+        <form class="check max-w-[860px]" autocomplete="off" data-progress={t.progress}>
+          <p class="progress sticky top-[72px] z-10 bg-bg py-4 text-base font-bold text-ink" role="status">{t.progress.replace('{n}', '0')}</p>
+          <ol class="list-none border-t border-edge-strong p-0">
+            {t.items.map((item) => (
+              <li class="border-b border-edge-strong">
+                <label class="flex cursor-pointer items-start gap-5 py-6">
+                  <input type="checkbox" class="box mt-0.5" />
+                  <span>
+                    <span class="mb-1.5 block text-[19px] leading-snug font-bold tracking-[-0.01em] text-ink md:text-[22px]">{item.title}</span>
+                    <span class="p block">{item.how}</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ol>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="h2">{t.endTitle}</h2>
+        <p class="lead mb-8">{t.endText}</p>
+        <a href={to('contact')} class="btn">{ui[locale].cta} <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="mt-4 text-sm text-muted">{t.note}</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .box {
+    appearance: none;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--color-label);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .box:checked {
+    border-color: var(--color-mint);
+    background: var(--color-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c1812' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 20px no-repeat;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.check').forEach((form) => {
+    const out = form.querySelector('.progress')!;
+    form.addEventListener('change', () => {
+      out.textContent = form.dataset.progress!.replace('{n}', String(form.querySelectorAll('.box:checked').length));
+    });
+  });
+</script>

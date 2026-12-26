@@ -1,33 +1,36 @@
 ---
-import { nav } from '../data/home';
+import { linker, navKeys, routeFromPath, toLocale, ui } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => path === href || path.startsWith(href + '/');
+const to = linker(Astro.currentLocale);
+const t = ui[toLocale(Astro.currentLocale)];
+const current = routeFromPath(Astro.url.pathname);
 ---
 
 <header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
   <div class="wrap flex items-center justify-between gap-4 py-3">
-    <a href="/" class="flex items-center gap-2.5 text-[21px] font-black tracking-[-0.03em] text-ink no-underline">
-      <span class="size-3 rounded-full bg-mint" aria-hidden="true"></span>
-      Eddie &amp; Alex
+    <a href={to('home')} class="no-underline" aria-label={`Summit marketing agency — ${t.home}`}>
+      <Logo />
     </a>
 
-    <nav aria-label="Основна навигация" class="hidden gap-7 text-[15px] font-medium md:flex">
-      {nav.map((item) => (
+    <nav aria-label={t.mainNav} class="hidden gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">
+      {navKeys.map((key) => (
         <a
-          href={item.href}
-          aria-current={isActive(item.href) ? 'page' : undefined}
+          href={to(key)}
+          aria-current={current === key ? 'page' : undefined}
           class="text-soft no-underline transition-colors hover:text-ink aria-[current=page]:text-mint"
-        >{item.label}</a>
+        >{t.nav[key]}</a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
-      <a href="/kontakt" class="btn px-[22px]! py-3! text-[15px]! hidden sm:inline-flex">Безплатен анализ</a>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <LangSwitch />
+      <a href={to('contact')} class="btn px-[22px]! py-3! text-[15px]! hidden whitespace-nowrap sm:inline-flex">{t.cta}</a>
       <button
         type="button"
-        class="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink md:hidden"
-        aria-label="Меню"
+        class="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink lg:hidden"
+        aria-label={t.menu}
         aria-expanded="false"
         aria-controls="mobile-nav"
         data-menu-toggle
@@ -39,15 +42,15 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label="Мобилна навигация" class="wrap hidden flex-col gap-1 pb-5 md:hidden" data-menu>
-    {nav.map((item) => (
+  <nav id="mobile-nav" aria-label={t.mobileNav} class="wrap hidden flex-col gap-1 pb-5 lg:hidden" data-menu>
+    {navKeys.map((key) => (
       <a
-        href={item.href}
-        aria-current={isActive(item.href) ? 'page' : undefined}
+        href={to(key)}
+        aria-current={current === key ? 'page' : undefined}
         class="rounded-lg px-2 py-3 text-lg font-semibold text-soft no-underline hover:text-ink aria-[current=page]:text-mint"
-      >{item.label}</a>
+      >{t.nav[key]}</a>
     ))}
-    <a href="/kontakt" class="btn mt-2">Безплатен анализ</a>
+    <a href={to('contact')} class="btn mt-2">{t.cta}</a>
   </nav>
 </header>
 

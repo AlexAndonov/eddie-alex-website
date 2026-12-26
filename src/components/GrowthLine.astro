@@ -1,0 +1,35 @@
+---
+// Декоративна линия на растежа зад снимката в Hero-то. Изчертава се веднъж при зареждане.
+---
+
+<div class="growth pointer-events-none absolute inset-0 -z-10 hidden lg:block" aria-hidden="true">
+  <svg class="size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--color-mint)" stop-opacity="0.16"></stop>
+        <stop offset="1" stop-color="var(--color-mint)" stop-opacity="0"></stop>
+      </linearGradient>
+      <linearGradient id="growth-stroke" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="var(--color-mint)" stop-opacity="0"></stop>
+        <stop offset="0.35" stop-color="var(--color-mint)" stop-opacity="0.35"></stop>
+        <stop offset="0.52" stop-color="#ffffff" stop-opacity="0.85"></stop>
+        <stop offset="0.6" stop-color="#6f877a" stop-opacity="0.8"></stop>
+        <stop offset="0.94" stop-color="#8fa598" stop-opacity="0.9"></stop>
+        <stop offset="0.98" stop-color="#ffffff"></stop>
+        <stop offset="1" stop-color="#a9bab0"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M0 96C30 95 48 88 61 70S88 14 100 3V100H0Z" fill="url(#growth-fill)"></path>
+    <path d="M0 96C30 95 48 88 61 70S88 14 100 3" stroke="url(#growth-stroke)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+  </svg>
+</div>
+
+<style>
+  :global(.js) .growth {
+    animation: grow 1.8s var(--ease-out-expo) 0.5s both;
+  }
+  @keyframes grow {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+</style>

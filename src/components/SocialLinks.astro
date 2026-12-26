@@ -1,0 +1,23 @@
+---
+import { social } from '../data/social';
+
+const items = social.filter((s) => s.url || import.meta.env.DEV);
+const box = 'grid size-11 sm:size-[54px] place-items-center rounded-full border border-edge-strong text-soft transition-colors duration-200';
+---
+
+{items.length > 0 && (
+  <ul class="flex list-none items-center gap-2.5 p-0 sm:gap-4">
+    {items.map((s) => {
+      const Tag = s.url ? 'a' : 'span';
+      const attrs = s.url ? s.url.startsWith('mailto:') ? { href: s.url } : { href: s.url, target: '_blank', rel: 'noopener noreferrer' } : { title: `${s.name}: липсва линк` };
+      return (
+        <li>
+          <Tag {...attrs} class:list={[box, 'hover:border-accent hover:bg-accent hover:text-bg focus-visible:border-accent focus-visible:bg-accent focus-visible:text-bg']}>
+            <svg class="size-[18px] sm:size-[21px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+            <span class="sr-only">{s.name}</span>
+          </Tag>
+        </li>
+      );
+    })}
+  </ul>
+)}

@@ -1,21 +1,24 @@
 ---
 // Build / Improve / Scale. compact = кратка версия за началната страница.
 import { directions, packages } from '../../data/home';
+import { linker } from '../../i18n';
 
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
 const buildPrices = packages.map((p) => ({ name: p.name, price: p.price }));
+
+const to = linker(Astro.currentLocale);
 ---
 
 <section id="napravleniya" class="section">
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <h2 class="h2">Започваме оттам, където е <span class="hl">бизнесът ви сега</span>.</h2>
-      {compact && <a href="/uslugi" class="btn-ghost mb-5">Всички услуги →</a>}
+      {compact && <a href={to('services')} class="btn-ghost mb-5">Всички услуги →</a>}
     </div>
-    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
+    <div class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
       {directions.map((d, i) => (
         <div class:list={['card flex flex-col gap-3.5', d.featured && 'border-mint!']} data-reveal style={`--i: ${i}`}>
           <p class:list={['text-[13px] font-extrabold tracking-[0.12em]', d.featured ? 'text-mint' : 'text-label']}>{d.label}</p>
@@ -31,7 +34,7 @@ const buildPrices = packages.map((p) => ({ name: p.name, price: p.price }));
                   </div>
                 ))}
               </div>
-              <a href={compact ? '/uslugi#paketi' : '#paketi'} class="mt-1.5 font-bold text-mint">Сравни пакетите →</a>
+              <a href={compact ? to('services', '#paketi') : '#paketi'} class="mt-1.5 font-bold text-mint">Сравни пакетите →</a>
             </>
           ) : (
             <>

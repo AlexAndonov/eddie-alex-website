@@ -2,6 +2,9 @@
 // „Звучи ли ви познато?“ като разговор — точно като на безплатния анализ:
 // собственикът казва проблема си, ние отговаряме какво всъщност се случва.
 import { conversation } from '../../data/home';
+import { linker } from '../../i18n';
+
+const to = linker(Astro.currentLocale);
 ---
 
 <section class="section overflow-hidden">
@@ -26,14 +29,14 @@ import { conversation } from '../../data/home';
             <p class="bubble-out rounded-[24px] rounded-br-[6px] bg-offwhite px-6 py-4 text-base leading-relaxed font-medium text-brand md:text-[17px]">
               {c.reply}
             </p>
-            <span class="hidden size-9 shrink-0 items-center justify-center rounded-full bg-offwhite text-[11px] font-black text-brand sm:flex" aria-hidden="true">E&amp;A</span>
+            <span class="hidden size-9 shrink-0 items-center justify-center rounded-full bg-offwhite text-[11px] font-black text-brand sm:flex" aria-hidden="true">S</span>
           </div>
         </li>
       ))}
     </ol>
 
     <p class="mt-12 text-center text-lg text-soft md:mt-14">
-      Точно това разглеждаме на <a href="/kak-rabotim#analiz" class="link">безплатния анализ</a>.
+      Точно това разглеждаме на <a href={to('process', '#analiz')} class="link">безплатния анализ</a>.
     </p>
   </div>
 </section>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import WireGlobe from '../components/WireGlobe.astro';
+import GrowthLine from '../components/GrowthLine.astro';
+import ServicesStrip from '../components/ServicesStrip.astro';
+import ChecklistTeaser from '../components/sections/ChecklistTeaser.astro';
+import Pillars from '../components/sections/Pillars.astro';
+import ServicesRows from '../components/sections/ServicesRows.astro';
+import Guarantee from '../components/sections/Guarantee.astro';
+import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+import { linker, toLocale, ui } from '../i18n';
+import { home } from '../i18n/home';
+
+const locale = toLocale(Astro.currentLocale);
+const to = linker(locale);
+const { meta, hero } = home[locale];
+---
+
+<Base title={meta.title} description={meta.description}>
+  <Header />
+
+  <main id="main">
+    <!-- HERO: асиметричен — текст вляво, вие двамата вдясно -->
+    <section class="relative isolate overflow-hidden pt-10 pb-[64px] md:pt-14 md:pb-[80px]">
+      <GrowthLine />
+      <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <h1 class="mb-6 text-[clamp(36px,4.2vw,54px)] leading-[1.05] font-black tracking-[-0.025em] text-ink" data-intro style="--i: 0">
+            <span class="block text-balance">{hero.title}</span>{' '}
+            <span class="block text-balance">{hero.subtitle}</span>
+          </h1>
+          <p class="lead mb-9 max-w-[560px]" data-intro style="--i: 1">
+            {hero.text}
+          </p>
+          <div class="flex flex-col items-start gap-4" data-intro style="--i: 2">
+            <div class="flex w-full max-w-[640px] flex-wrap items-center gap-x-8 gap-y-5 sm:justify-between">
+              <a href={to('contact')} class="btn">{ui[locale].cta} <span class="arrow" aria-hidden="true">→</span></a>
+              <SocialLinks />
+            </div>
+            <p class="text-sm text-muted">{hero.note}</p>
+          </div>
+        </div>
+
+        <!-- Обща снимка на Eddie и Alex. Когато е готова: сложете я в src/assets и сменете placeholder-а с <Image />. -->
+        <figure class="relative mx-auto w-full max-w-[460px] lg:mr-0 lg:max-w-[min(100%,60vh)]" data-intro style="--i: 2">
+          <WireGlobe />
+          <div class="chrome-edge rounded-[30px] p-[2px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.75)]">
+            <div class="placeholder aspect-[24/25] rounded-[28px]! border-0!">{hero.photo}</div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <ServicesStrip {...hero.strip} />
+
+    <Pillars />
+    <ServicesRows />
+    <ChecklistTeaser />
+    <ProjectsGrid teaser />
+    <Guarantee link />
+    <CtaBanner />
+  </main>
+
+  <Footer />
+</Base>

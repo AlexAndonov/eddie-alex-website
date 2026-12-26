@@ -1,9 +1,12 @@
 ---
 // Услугите като „стълба на растежа“: всяко направление е стъпало по-високо от предишното.
 // Различават се по ситуацията на клиента (най-отгоре, голямо), по тон на фона и по височина.
-import { directions } from '../../data/home';
+import { linker, toLocale } from '../../i18n';
+import { services } from '../../i18n/services';
 
-const steps = directions.map((d, i) => ({
+const t = services[toLocale(Astro.currentLocale)];
+
+const steps = t.items.map((d, i) => ({
   ...d,
   step: i + 1,
   // стъпалата се изкачват отляво надясно
@@ -11,57 +14,61 @@ const steps = directions.map((d, i) => ({
   tone: [
     'bg-surface border-edge-strong',
     'bg-raised border-edge-strong',
-    'bg-cream border-cream text-brand',
+    'bg-raised border-edge-strong',
   ][i],
 }));
+
+const to = linker(Astro.currentLocale);
 ---
 
 <section class="section">
   <div class="wrap">
     <div class="mb-14 flex flex-wrap items-end justify-between gap-6 lg:mb-6">
-      <h2 class="h2 mb-0! max-w-[640px]!">Започваме оттам, където е <span class="hl">бизнесът ви сега</span>.</h2>
-      <a href="/uslugi" class="link">Всички услуги и пакети</a>
+      <h2 class="h2 mb-0! max-w-[640px]!">{t.title}<span class="hl">{t.highlight}</span></h2>
+      <a href={to('services')} class="link">{t.allLink}</a>
     </div>
 
     <ol class="grid list-none items-start gap-5 p-0 lg:grid-cols-3">
       {steps.map((s) => {
-        const light = s.step === 3;
         return (
           <li class:list={['group relative flex flex-col rounded-[22px] border p-6 md:p-7', s.tone, s.offset]}>
             <div class="mb-6 flex items-center justify-between gap-4">
-              <span class:list={['text-sm font-bold', light ? 'text-brand-text' : 'text-muted']}>Стъпка {s.step}</span>
+              <span class:list={['text-sm font-bold', 'text-muted']}>{t.step(s.step)}</span>
               <span class:list={[
                 'rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.12em]',
-                light ? 'bg-brand text-cream' : 'border border-edge-strong text-label',
+                'border border-edge-strong text-label',
               ]}>{s.label}</span>
             </div>
 
-            <p class:list={['mb-3 text-sm font-semibold', light ? 'text-brand-text' : 'text-mint']}>Ако…</p>
-            <p class:list={['mb-6 text-[clamp(19px,1.7vw,22px)] leading-snug font-bold tracking-[-0.02em]', light ? 'text-brand' : 'text-ink']}>
+            <p class:list={['mb-3 text-sm font-semibold', 'text-mint']}>{t.if}</p>
+            <p class:list={['mb-6 text-[clamp(19px,1.7vw,22px)] leading-snug font-bold tracking-[-0.02em]', 'text-ink']}>
               {s.situation}
             </p>
 
-            <p class:list={['mb-4 border-t pt-5 text-[24px] leading-none font-black tracking-[-0.03em]', light ? 'border-brand/15 text-brand' : 'border-edge-strong text-ink']}>
+            <p class:list={['mb-4 border-t pt-5 text-[24px] leading-none font-black tracking-[-0.025em]', 'border-edge-strong text-ink']}>
               {s.title}
             </p>
             <ul class="mb-8 flex list-none flex-col gap-2.5 p-0">
               {s.highlights.map((h) => (
-                <li class:list={['flex items-start gap-2.5 text-[15px] leading-snug', light ? 'text-brand-text' : 'text-soft']}>
-                  <svg class:list={['mt-0.5 size-4 shrink-0', light ? 'text-brand' : 'text-mint']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <li class:list={['flex items-start gap-2.5 text-[15px] leading-snug', 'text-soft']}>
+                  <svg class:list={['mt-0.5 size-4 shrink-0', 'text-mint']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                   {h}
                 </li>
               ))}
             </ul>
 
-            <div class:list={['mt-auto flex items-center justify-between gap-4 border-t pt-5', light ? 'border-brand/15' : 'border-edge-strong']}>
-              <span class:list={['text-lg font-extrabold', light ? 'text-brand' : 'text-ink']}>{s.price}</span>
-              <a href={`/uslugi#napravleniya`} class:list={['text-sm font-bold underline underline-offset-4', light ? 'text-brand decoration-brand/40 hover:decoration-brand' : 'text-ink decoration-edge-strong hover:decoration-mint']}>
-                Повече<span class="sr-only"> за {s.title}</span> →
+            <div class:list={['mt-auto flex items-center justify-between gap-4 border-t pt-5', 'border-edge-strong']}>
+              <span class="flex flex-col">
+                <span class="text-lg leading-tight font-extrabold text-ink">{s.price}</span>
+                <span class="mt-1 text-[13px] text-muted">{s.billing}</span>
+              </span>
+              <a href={to('services', '#napravleniya')} class:list={['shrink-0 whitespace-nowrap text-sm font-bold underline underline-offset-4', 'text-ink decoration-edge-strong hover:decoration-mint']}>
+                {t.more}<span class="sr-only"> {t.moreAbout} {s.title}</span> →
               </a>
             </div>
 
-            {s.featured && (
-              <span class="absolute -top-3 left-7 rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-bg">Най-често започват тук</span>
+            {s.step === 1 && (
+              <span class="absolute -top-3 left-7 rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-bg">{t.featured}</span>
             )}
           </li>
         );
@@ -70,10 +77,12 @@ const steps = directions.map((d, i) => ({
 
     <!-- Стрелка „растеж“ под стълбата — само на широк екран -->
     <div class="mt-8 hidden items-center gap-4 text-sm font-semibold text-muted lg:flex" aria-hidden="true">
-      <span>Начало</span>
+      <span>{t.start}</span>
       <span class="h-px flex-1 bg-gradient-to-r from-edge-strong to-mint"></span>
-      <span class="text-mint">Растеж</span>
+      <span class="text-mint">{t.growth}</span>
       <svg class="size-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
     </div>
+
+    <p class="mt-8 max-w-[760px] text-[15px] leading-relaxed text-muted lg:mt-6">{t.note}</p>
   </div>
 </section>

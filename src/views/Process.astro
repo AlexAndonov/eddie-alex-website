@@ -7,10 +7,13 @@ import CtaBanner from '../components/CtaBanner.astro';
 import Faq from '../components/Faq.astro';
 import Guarantee from '../components/sections/Guarantee.astro';
 import { processSteps, analysisSteps, faqProcess } from '../data/home';
+import { linker } from '../i18n';
+
+const to = linker(Astro.currentLocale);
 ---
 
 <Base
-  title="Как работим — Eddie & Alex"
+  title="Как работим — Summit"
   description="Проучване, стратегия, изпълнение и измерване. Започваме с безплатен анализ на растежа."
 >
   <Header />
@@ -29,7 +32,7 @@ import { processSteps, analysisSteps, faqProcess } from '../data/home';
             <li class="relative border-t border-edge-strong pt-7" data-reveal style={`--i: ${i % 3}`}>
               <span class="absolute -top-[8px] left-0 size-[15px] rounded-full border-2 border-mint bg-surface" aria-hidden="true"></span>
               <p class="mb-3 text-sm font-semibold text-muted">Стъпка {i + 1} от {processSteps.length}</p>
-              <p class="mb-3 text-[clamp(24px,2.2vw,30px)] leading-tight font-extrabold tracking-[-0.03em]">{s.title}</p>
+              <p class="mb-3 text-[clamp(24px,2.2vw,30px)] leading-tight font-extrabold tracking-[-0.025em]">{s.title}</p>
               <p class="p max-w-[34ch]">{s.text}</p>
             </li>
           ))}
@@ -41,12 +44,12 @@ import { processSteps, analysisSteps, faqProcess } from '../data/home';
     <section id="analiz" class="section">
       <div class="wrap flex flex-wrap gap-14">
         <div class="min-w-0 flex-[1_1_400px]">
-          <h2 class="h2">45 минути, в които виждате бизнеса си <span class="hl">отстрани</span>.</h2>
+          <h2 class="h2">20 минути, в които виждате бизнеса си <span class="hl">отстрани</span>.</h2>
           <p class="lead mb-9">
             Разглеждаме целия ви процес: от това как ви намират клиентите до това дали се връщат.
             Казваме ви къде губите и къде е най-голямата възможност.
           </p>
-          <a href="/kontakt" class="btn">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={to('contact')} class="btn">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <ol class="flex min-w-0 flex-[1_1_480px] list-none flex-col gap-3 p-0">
           {analysisSteps.map((s, i) => {

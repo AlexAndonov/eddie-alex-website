@@ -1,20 +1,26 @@
 ---
-import '@fontsource-variable/onest';
+import '@fontsource-variable/ibm-plex-sans';
 import '../styles/global.css';
+import { locales, pathFor, routeFromPath, toLocale, ui } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
-  lang?: string;
+  lang?: string; // само ако текстът на страницата не е на езика на адреса
 }
 
+const locale = toLocale(Astro.currentLocale);
 const {
-  title = 'Eddie & Alex — Стратегия, уебсайтове и маркетинг',
+  title = 'Summit — Стратегия, уебсайтове и маркетинг',
   description = 'Помагаме на бизнеса ви да привлича, печели и задържа клиенти. Проучване, стратегия, уебсайт и маркетинг от един екип.',
-  lang = 'bg',
+  lang = locale,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const route = routeFromPath(Astro.url.pathname);
+// Privacy Policy е само на английски, затова /bg/privacy сочи към английската.
+const translated = route && route !== 'privacy';
+const absolute = (l: (typeof locales)[number]) => new URL(pathFor(route!, l).replace(/\/?$/, '/'), Astro.site);
+const canonical = new URL(route === 'privacy' ? '/privacy/' : Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -25,6 +31,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {translated && locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
+    {translated && <link rel="alternate" hreflang="x-default" href={absolute('en')} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0c1812" />
@@ -34,7 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="darkreader-lock" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="bg_BG" />
+    <meta property="og:locale" content={lang === 'bg' ? 'bg_BG' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -44,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-mint focus:px-4 focus:py-2 focus:font-bold focus:text-bg">
-      Към съдържанието
+      {ui[locale].skip}
     </a>
     <slot />
     <script>

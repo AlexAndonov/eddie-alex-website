@@ -1,0 +1,14 @@
+---
+// Тънка лента под Hero-то: с какво се занимаваме. По-късно може да стане лента с лога на клиенти.
+const { items, label } = Astro.props as { items: string[]; label: string };
+---
+
+<div class="border-t border-line bg-deep">
+  <ul class="wrap flex list-none flex-wrap items-center gap-x-8 gap-y-3 py-6 sm:justify-between" aria-label={label}>
+    {items.map((item) => (
+      <li class="text-[15px] font-semibold text-label lg:text-base">
+        {item}
+      </li>
+    ))}
+  </ul>
+</div>

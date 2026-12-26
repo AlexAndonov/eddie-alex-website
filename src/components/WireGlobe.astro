@@ -1,0 +1,42 @@
+---
+// Y2K детайл в Hero-то: тънък глобус от линии зад снимката. Само украса, много приглушен.
+const R = 100;
+const tilt = (24 * Math.PI) / 180;
+const rad = (d: number) => (d * Math.PI) / 180;
+
+const project = (lat: number, lon: number) => {
+  const x = R * Math.cos(rad(lat)) * Math.sin(rad(lon));
+  const y = R * Math.sin(rad(lat));
+  const z = R * Math.cos(rad(lat)) * Math.cos(rad(lon));
+  return `${x.toFixed(1)} ${(-(y * Math.cos(tilt) - z * Math.sin(tilt))).toFixed(1)}`;
+};
+const line = (pts: string[]) => `M${pts.join('L')}`;
+const range = (from: number, to: number, step: number) =>
+  Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => from + i * step);
+
+const parallels = range(-75, 75, 15).map((lat) => line(range(0, 360, 6).map((lon) => project(lat, lon))));
+const meridians = range(0, 165, 15).map((lon) => line(range(0, 360, 6).map((a) => project(a, lon))));
+const d = [...parallels, ...meridians].join('');
+---
+
+<svg class="globe pointer-events-none absolute -z-10" viewBox="-101 -101 202 202" fill="none" aria-hidden="true">
+  <g transform="rotate(-18)">
+    <path d={d} stroke="var(--color-label)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+    <circle r="100" stroke="var(--color-label)" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+  </g>
+</svg>
+
+<style>
+  .globe {
+    inset: 50% auto auto 50%;
+    width: 128%;
+    max-width: none;
+    translate: -50% -50%;
+    opacity: 0.17;
+    /* избледнява към текста вляво */
+    mask-image: linear-gradient(to right, transparent 2%, #000 38%);
+  }
+  @media (min-width: 1024px) {
+    .globe { width: 168%; }
+  }
+</style>

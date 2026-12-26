@@ -2,7 +2,10 @@
 
 /* Дизайн токени — Вариант 2Б (тъмен с лайм) */
 @theme {
-  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  /* Най-дебелият вариант на IBM Plex Sans е 700 */
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
 
   --color-bg: #0c1812;        /* основен фон */
   --color-deep: #08110c;      /* футър */
@@ -122,10 +125,10 @@
     @apply size-2 shrink-0 rounded-full bg-mint;
   }
   .h2 {
-    @apply mb-5 max-w-[840px] text-[clamp(30px,3.3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink;
+    @apply mb-5 max-w-[840px] text-[clamp(30px,3.3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.025em] text-ink;
   }
   .display {
-    @apply text-[clamp(40px,5.4vw,76px)] leading-[1] font-black tracking-[-0.04em];
+    @apply text-[clamp(40px,5.4vw,76px)] leading-[1] font-black tracking-[-0.025em];
   }
   .lead {
     @apply max-w-[640px] text-[17px] leading-relaxed text-muted md:text-[18px];
@@ -165,6 +168,10 @@
   }
   .placeholder {
     @apply flex items-center justify-center rounded-[18px] border border-edge bg-[#162b1f] p-4 text-center text-[15px] font-semibold text-muted;
+  }
+  /* Тънък хромиран ръб (Y2K) — рамката на снимката в Hero-то */
+  .chrome-edge {
+    background: linear-gradient(135deg, #eef3ee 0%, #6f877a 14%, #22392c 32%, #a9bab0 48%, #2a4335 62%, #5f776a 82%, #e3ebe5 100%);
   }
   .num {
     @apply text-sm font-extrabold tracking-[0.06em] text-mint;

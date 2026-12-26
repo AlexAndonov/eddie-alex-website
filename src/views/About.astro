@@ -8,18 +8,18 @@ import { principles } from '../data/home';
 ---
 
 <Base
-  title="За нас — Eddie & Alex"
+  title="За нас — Summit"
   description="Eddie и Alex: кои сме, как мислим и защо създадохме агенцията."
 >
   <Header />
   <main id="main">
-    <PageHeader lead="[2–3 изречения: кои сме, защо създадохме Eddie & Alex и накъде отиваме.]">
+    <PageHeader lead="[2–3 изречения: кои сме, защо създадохме Summit и накъде отиваме.]">
       Не продаваме код. Продаваме <span class="hl">разбиране</span>.
     </PageHeader>
 
     <!-- ОСНОВАТЕЛИТЕ -->
     <section class="section">
-      <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
+      <div class="wrap grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
         {['Eddie', 'Alex'].map((name, i) => (
           <div class="card flex flex-col gap-5 p-6!" data-reveal style={`--i: ${i}`}>
             <div class="placeholder aspect-[4/3]">Снимка — {name}</div>

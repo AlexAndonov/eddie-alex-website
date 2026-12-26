@@ -1,13 +1,17 @@
 ---
 // Трите стълба като свързан поток: Привличане → Превръщане → Задържане.
 // Линията отгоре се „изчертава“ веднъж, когато секцията влезе в екрана.
-import { pillars } from '../../data/home';
+import { toLocale } from '../../i18n';
+import { pillars } from '../../i18n/pillars';
+
+const t = pillars[toLocale(Astro.currentLocale)];
 ---
 
 <section class="border-t border-line bg-surface py-[64px] md:py-[96px]">
   <div class="wrap">
     <h2 class="h2 max-w-[900px]!">
-      Три неща движат растежа на всеки бизнес. Ако едно е слабо, <span class="hl">спира всичко останало</span>.
+      <span class="block text-balance">{t.title}</span>{' '}
+      <span class="hl block text-balance">{t.highlight}</span>
     </h2>
 
     <div class="relative mt-12 md:mt-16" data-reveal>
@@ -15,11 +19,11 @@ import { pillars } from '../../data/home';
         <span class="block h-px origin-left bg-mint"></span>
       </div>
       <ol class="grid list-none gap-12 p-0 md:grid-cols-3 md:gap-10">
-        {pillars.map((p, i) => (
+        {t.items.map((p, i) => (
           <li class="relative">
             <span class="relative z-10 mb-8 hidden size-[15px] rounded-full border-2 border-mint bg-surface md:block" aria-hidden="true"></span>
-            <p class="mb-3 text-sm font-semibold text-muted">Стъпка {i + 1} от 3</p>
-            <p class="mb-4 text-[clamp(28px,2.8vw,38px)] leading-none font-extrabold tracking-[-0.035em]">{p.title}</p>
+            <p class="mb-3 text-sm font-semibold text-muted">{t.step(i + 1)}</p>
+            <p class="mb-4 text-[clamp(28px,2.8vw,38px)] leading-none font-extrabold tracking-[-0.025em]">{p.title}</p>
             <p class="p max-w-[34ch]">{p.text}</p>
           </li>
         ))}

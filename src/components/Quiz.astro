@@ -1,5 +1,8 @@
 ---
 import { quiz, quizResults } from '../data/home';
+import { linker } from '../i18n';
+
+const to = linker(Astro.currentLocale);
 ---
 
 <div class="card p-7! md:p-9!" data-quiz>
@@ -44,7 +47,7 @@ import { quiz, quizResults } from '../data/home';
     ))}
     <p class="mb-6 text-sm text-muted">Резултатът е ориентировъчен. На безплатния анализ ще го уточним заедно.</p>
     <div class="flex flex-wrap items-center gap-4">
-      <a href="/kontakt" class="btn">Запази безплатен анализ <span aria-hidden="true">→</span></a>
+      <a href={to('contact')} class="btn">Запази безплатен анализ <span aria-hidden="true">→</span></a>
       <button type="button" class="cursor-pointer text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink" data-restart>
         Започни отначало
       </button>

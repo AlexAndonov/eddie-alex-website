@@ -1,4 +1,5 @@
 ---
+import { linker } from '../i18n';
 // Финален призив в края на всяка страница — води към /kontakt.
 interface Props {
   title?: string;
@@ -8,6 +9,8 @@ const {
   title = 'Нека поговорим за бизнеса ви.',
   text = 'Запазете безплатен анализ на растежа. Ще разберем къде са най-големите ви възможности и дали можем реално да помогнем.',
 } = Astro.props;
+
+const to = linker(Astro.currentLocale);
 ---
 
 <section class="border-t border-line py-[72px] md:py-[104px]">
@@ -15,8 +18,8 @@ const {
     <h2 class="display max-w-[18ch] text-balance">{title}</h2>
     <div class="flex flex-col items-center gap-6">
       <p class="lead mx-auto">{text}</p>
-      <a href="/kontakt" class="btn">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="text-sm text-muted">30–45 минути · Без ангажимент · Писмено резюме след разговора</p>
+      <a href={to('contact')} class="btn">Запази безплатен анализ <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="text-sm text-muted">Около 20 минути · Без ангажимент · Писмено резюме след разговора</p>
     </div>
   </div>
 </section>
