@@ -7,7 +7,6 @@ interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const buildPrices = packages.map((p) => ({ name: p.name, price: p.price }));
 
 const to = linker(Astro.currentLocale);
 ---
@@ -27,10 +26,10 @@ const to = linker(Astro.currentLocale);
           {d.featured ? (
             <>
               <div class="mt-2 flex flex-col gap-2">
-                {buildPrices.map((b) => (
+                {packages.map((b) => (
                   <div class="flex justify-between gap-3 rounded-[10px] bg-bg px-4 py-3.5">
                     <span class="font-semibold text-soft">{b.name}</span>
-                    <span class="font-extrabold">от {b.price}</span>
+                    <span class="font-extrabold">По запитване</span>
                   </div>
                 ))}
               </div>

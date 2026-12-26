@@ -1,14 +1,59 @@
 ---
 // Тънка лента под Hero-то: с какво се занимаваме. По-късно може да стане лента с лога на клиенти.
+// На телефон се върти безкрайно (4 еднакви копия, видимо за екранните четци е само първото).
+// На голям екран, и при изключени анимации, стои на място.
 const { items, label } = Astro.props as { items: string[]; label: string };
 ---
 
-<div class="border-t border-line bg-deep">
-  <ul class="wrap flex list-none flex-wrap items-center gap-x-8 gap-y-3 py-6 short:py-5 sm:justify-between" aria-label={label}>
-    {items.map((item) => (
-      <li class="text-[15px] font-semibold text-label lg:text-base">
-        {item}
-      </li>
+<div class="strip border-t border-line bg-deep">
+  <div class="window">
+  <div class="track wrap">
+    {[0, 1, 2, 3].map((copy) => (
+      <ul
+        class:list={[
+          'list flex list-none flex-wrap items-center justify-center gap-x-7 gap-y-2.5 py-5 sm:justify-between sm:gap-x-8 sm:gap-y-3 sm:py-6 short:py-5',
+          copy > 0 && 'copy',
+        ]}
+        aria-label={copy === 0 ? label : undefined}
+        aria-hidden={copy > 0 ? 'true' : undefined}
+      >
+        {items.map((item) => (
+          <li class="text-[15px] font-semibold whitespace-nowrap text-label lg:text-base">{item}</li>
+        ))}
+      </ul>
     ))}
-  </ul>
+  </div>
+  </div>
 </div>
+
+<style>
+  .copy { display: none; }
+
+  @media (max-width: 639.98px) and (prefers-reduced-motion: no-preference) {
+    .window {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 32px calc(100% - 32px), transparent);
+    }
+    .track {
+      display: flex;
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      animation: roll 16s linear infinite;
+    }
+    .list {
+      display: flex;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      gap: 40px;
+      padding-right: 40px; /* колкото е разстоянието между думите, за да няма прекъсване */
+    }
+    /* спира, докато пръстът е върху лентата */
+    .strip:active .track { animation-play-state: paused; }
+  }
+
+  @keyframes roll {
+    to { transform: translateX(-25%); }
+  }
+</style>

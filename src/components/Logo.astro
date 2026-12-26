@@ -1,33 +1,36 @@
 ---
-// Логото: „Summit“ + „marketing agency“ отдолу.
+// Логото: „ALED“ + „Marketing Agency“ отдолу.
 // Двата реда са оразмерени така, че да са почти еднакво широки.
-import '@fontsource-variable/funnel-display';
+import '@fontsource/michroma';
 ---
 
 <span class="logo">
-  <span class="name">Summit</span>
-  <span class="tag">marketing agency</span>
+  <span class="name">ALED</span>
+  <span class="tag">Marketing Agency</span>
 </span>
 
 <style>
   .logo {
     display: inline-flex;
     flex-direction: column;
-    font-family: 'Funnel Display Variable', 'IBM Plex Sans Variable', sans-serif;
+    font-family: 'IBM Plex Sans Variable', sans-serif;
     line-height: 1;
     white-space: nowrap;
   }
   .name {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.045em;
+    font-family: 'Michroma', 'IBM Plex Sans Variable', sans-serif;
+    font-size: 29px;
+    line-height: 0.8; /* само главни букви, без място за опашки */
+    font-weight: 400; /* Michroma има само една дебелина, затова е леко уплътнен */
+    -webkit-text-stroke: 0.6px currentColor;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
   }
   .tag {
-    margin-top: 3px;
+    margin-top: 7px;
     font-size: 12px;
     font-weight: 500;
-    letter-spacing: 0;
+    letter-spacing: 0.055em; /* изравнява реда с ALED */
     color: var(--color-label);
   }
 </style>

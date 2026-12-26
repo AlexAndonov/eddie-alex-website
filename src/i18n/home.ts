@@ -4,7 +4,7 @@ import type { Locale } from './index';
 export const home = {
   en: {
     meta: {
-      title: 'Summit — We help you scale your business',
+      title: 'ALED - Grow your business',
       description:
         "More clients, more profit. We set one clear goal together and we take care of the marketing. You don't pay us until we reach it.",
     },
@@ -19,7 +19,7 @@ export const home = {
   },
   bg: {
     meta: {
-      title: 'Summit — Помагаме ви да разраснете бизнеса си',
+      title: 'ALED - Разраснете бизнеса си',
       description:
         'Повече клиенти, повече печалба. Заедно поставяме една ясна цел, а ние поемаме маркетинга. Не ни плащате, докато не я постигнем.',
     },

@@ -11,7 +11,7 @@ interface Props {
 
 const locale = toLocale(Astro.currentLocale);
 const {
-  title = 'Summit — Стратегия, уебсайтове и маркетинг',
+  title = 'ALED — Стратегия, уебсайтове и маркетинг',
   description = 'Помагаме на бизнеса ви да привлича, печели и задържа клиенти. Проучване, стратегия, уебсайт и маркетинг от един екип.',
   lang = locale,
 } = Astro.props;
@@ -33,7 +33,7 @@ const canonical = new URL(route === 'privacy' ? '/privacy/' : Astro.url.pathname
     <link rel="canonical" href={canonical} />
     {translated && locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
     {translated && <link rel="alternate" hreflang="x-default" href={absolute('en')} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0c1812" />
     <!-- Сайтът вече е тъмен — казваме на браузъра да не прилага своя „тъмен режим“ върху него -->

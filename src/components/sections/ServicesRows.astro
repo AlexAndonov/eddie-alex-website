@@ -1,88 +1,81 @@
 ---
-// Услугите като „стълба на растежа“: всяко направление е стъпало по-високо от предишното.
-// Различават се по ситуацията на клиента (най-отгоре, голямо), по тон на фона и по височина.
+// Услугите: трите етапа на бизнеса като свързани стъпки. Втората карта е откроена (електриков контур, малко по-висока).
+// Връзката между картите е стрелка надясно на голям екран и надолу на телефон.
 import { linker, toLocale } from '../../i18n';
 import { services } from '../../i18n/services';
 
 const t = services[toLocale(Astro.currentLocale)];
-
-const steps = t.items.map((d, i) => ({
-  ...d,
-  step: i + 1,
-  // стъпалата се изкачват отляво надясно
-  offset: ['lg:mt-20 short:mt-12', 'lg:mt-10 short:mt-6', 'lg:mt-0'][i],
-  tone: [
-    'card-invert bg-bg border-transparent', // откъдето тръгват повечето клиенти
-    'bg-raised border-edge-strong',
-    'bg-raised border-edge-strong',
-  ][i],
-}));
-
 const to = linker(Astro.currentLocale);
+
+// по една линейна икона за всяка стъпка, в реда на картите
+const icons = [
+  [
+    'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M20.5 20.5 16 16', // лупа
+    'M3 11V4a1 1 0 0 1 1-1h7l10 10-8 8L3 11M7.5 7.5h.01', // етикет
+    'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M3 9h18', // сайт
+  ],
+  [
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 12h.01', // цел
+    'M3 10v4h4l10 5V5L7 10H3M7 14v5h3v-3.5M20.5 9.5v5', // мегафон
+    'M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1M8 9h8M8 12.5h5', // запитване
+  ],
+  [
+    'M4 20V11M10 20V4M16 20v-7M22 20H2', // графика
+    'M5 8h14l1 12H4L5 8M9 8V7a3 3 0 0 1 6 0v1M12 11.5v5M9.5 14h5', // торба с плюс
+    'M20 12a8 8 0 1 1-2.5-5.8L20 8.5M20 3.5v5h-5', // връщане
+  ],
+];
 ---
 
 <section class="section">
   <div class="wrap">
-    <div class="mb-14 flex flex-wrap items-end justify-between gap-6 lg:mb-6 short:mb-5">
-      <h2 class="h2 mb-0! max-w-[640px]! short:max-w-[900px]!">{t.title}<span class="hl">{t.highlight}</span></h2>
-      <a href={to('services')} class="link">{t.allLink}</a>
-    </div>
+    <h2 class="h2 mx-auto mb-3! text-center short:mb-2! text-balance">{t.title}</h2>
+    <p class="mb-12 text-center text-lg text-balance text-soft short:mb-8">{t.lead}</p>
 
-    <ol class="grid list-none items-start gap-5 p-0 lg:grid-cols-3">
-      {steps.map((s) => {
+    <ol class="grid list-none gap-11 p-0 lg:grid-cols-3">
+      {t.items.map((s, i) => {
+        const main = i === 1;
         return (
-          <li class:list={['group relative flex flex-col rounded-[22px] border p-6 md:p-7 short:p-6', s.tone, s.offset]}>
-            <div class="mb-6 flex items-center justify-between gap-4 short:mb-3.5">
-              <span class:list={['text-sm font-bold', 'text-muted']}>{t.step(s.step)}</span>
-              <span class:list={[
-                'rounded-full px-3 py-1 text-xs font-extrabold tracking-[0.12em]',
-                'border border-edge-strong text-label',
-              ]}>{s.label}</span>
-            </div>
-
-            <p class:list={['mb-3 text-sm font-semibold short:mb-1', 'text-mint']}>{t.if}</p>
-            <p class:list={['mb-6 text-[clamp(19px,1.7vw,22px)] leading-snug font-bold tracking-[-0.02em] short:mb-4 short:text-[19px]', 'text-ink']}>
-              {s.situation}
+          <li class:list={[
+            'relative flex flex-col rounded-[22px] bg-[#1c3829] p-6 lg:p-7 short:px-6 short:py-5',
+            main && 'outline-2 -outline-offset-2 outline-accent lg:-my-4 lg:py-11! short:-my-3! short:py-8!',
+          ]}>
+            {main && (
+              <span class="absolute -top-3.5 right-5 rounded-full bg-accent px-3.5 py-1.5 text-[13px] leading-none font-bold whitespace-nowrap text-[#0c1812] lg:right-auto lg:left-1/2 lg:-translate-x-1/2">{t.popular}</span>
+            )}
+            <p class="mb-6 flex items-center gap-3 text-ink short:mb-5">
+              <span class="text-[40px] leading-[0.8] font-bold tracking-[-0.04em]">{i + 1}</span>
+              <span class="text-[13px] font-bold tracking-[0.08em] uppercase">{s.title}</span>
             </p>
-
-            <p class:list={['mb-4 border-t pt-5 text-[24px] leading-none font-black tracking-[-0.025em] short:mb-3 short:pt-4 short:text-[22px]', 'border-edge-strong text-ink']}>
-              {s.title}
-            </p>
-            <ul class="mb-8 flex list-none flex-col gap-2.5 p-0 short:mb-4 short:gap-2">
-              {s.highlights.map((h) => (
-                <li class:list={['flex items-start gap-2.5 text-[15px] leading-snug', 'text-soft']}>
-                  <svg class:list={['mt-0.5 size-4 shrink-0', 'text-mint']} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                  {h}
+            <h3 class="mb-7 text-[25px] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-ink short:mb-5.5 short:text-[23px]">{s.heading}</h3>
+            <ol class="mb-8 list-none p-0 short:mb-6.5">
+              {s.steps.map((step, k) => (
+                <li class="relative flex items-start gap-3 pb-5 last:pb-0 short:pb-4">
+                  {k < 2 && <span class="absolute top-9 bottom-0 left-[17.5px] w-px bg-accent" aria-hidden="true"></span>}
+                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-[#0c1812]" aria-hidden="true">
+                    <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icons[i][k]} /></svg>
+                  </span>
+                  <span class="flex min-h-9 items-center text-base leading-snug text-ink">{step}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <p class="mt-auto mb-6 self-start rounded-full bg-ink/12 px-3.5 py-1.5 text-sm leading-snug font-semibold text-ink short:mb-5">{s.goal}</p>
+            <a href={to('contact', '#forma')} class="self-start text-[17px] font-bold text-ink underline decoration-1 underline-offset-4 hover:decoration-2">{s.link} →</a>
 
-            <div class:list={['mt-auto flex items-center justify-between gap-4 border-t pt-5 short:pt-4', 'border-edge-strong']}>
-              <span class="flex flex-col">
-                <span class="text-lg leading-tight font-extrabold text-ink">{s.price}</span>
-                <span class="mt-1 text-[13px] text-muted">{s.billing}</span>
-              </span>
-              <a href={to('services', '#napravleniya')} class:list={['shrink-0 whitespace-nowrap text-sm font-bold underline underline-offset-4', 'text-ink decoration-edge-strong hover:decoration-mint']}>
-                {t.more}<span class="sr-only"> {t.moreAbout} {s.title}</span> →
-              </a>
-            </div>
-
-            {s.step === 1 && (
-              <span class="absolute -top-3 left-7 rounded-full bg-mint px-3 py-1 text-xs font-extrabold text-bg">{t.featured}</span>
+            {i < 2 && (
+              <svg class="absolute top-full left-6 h-11 w-6 text-[#a9bab0] lg:hidden" viewBox="0 0 24 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 0v43M6 37l6 6 6-6" /></svg>
+            )}
+            {i < 2 && (
+              <svg class="absolute top-1/2 left-full hidden h-6 w-11 -translate-y-1/2 text-[#a9bab0] lg:block" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 12h43M37 6l6 6-6 6" /></svg>
             )}
           </li>
         );
       })}
     </ol>
 
-    <!-- Стрелка „растеж“ под стълбата — само на широк екран -->
-    <div class="mt-8 hidden items-center gap-4 text-sm font-semibold text-muted lg:flex short:hidden" aria-hidden="true">
-      <span>{t.start}</span>
-      <span class="h-px flex-1 bg-gradient-to-r from-edge-strong to-mint"></span>
-      <span class="text-mint">{t.growth}</span>
-      <svg class="size-4 text-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    <div class="mt-9 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-5 lg:mt-11 short:mt-8">
+      <p class="max-w-[760px] text-[15px] leading-relaxed text-soft">{t.note}</p>
+      <a href={to('services')} class="link">{t.allLink}</a>
     </div>
-
-    <p class="mt-8 max-w-[760px] text-[15px] leading-relaxed text-muted lg:mt-6 short:mt-8 short:max-w-none short:text-sm">{t.note}</p>
   </div>
 </section>

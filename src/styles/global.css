@@ -25,10 +25,9 @@
   --color-label: #c8d3cb;     /* етикети */
   --color-muted: #aebbb2;     /* описания */
 
-  --color-accent: #c6f36b;    /* лайм — САМО бутони за действие */
+  --color-accent: #c6f36b;    /* лайм — бутони за действие и контурът на откроената карта в услугите */
   --color-accent-hover: #d6fa8a;
   --color-mint: #bfe3c9;      /* мента — дребни акценти (отметки, точки) */
-  --color-hl: #ffffff;        /* подчертани думи в заглавията — чисто бяло (останалото е кремаво #f4f1e8) */
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -112,7 +111,6 @@
     --color-label: #3a6650;
     --color-muted: #435a4d;
     --color-mint: #1c5a3a;
-    --color-hl: #0c1812;
     color: var(--color-ink);
   }
   .on-light {
@@ -139,7 +137,6 @@
     --color-soft: #dce3dd;
     --color-label: #c8d3cb;
     --color-muted: #c0ccc4;
-    --color-hl: #ffffff;
     --color-mint: #bfe3c9;
     --color-line: #2e4a39;
     --color-edge: #2e4a39;
@@ -189,13 +186,9 @@
   .lead {
     @apply max-w-[640px] text-[17px] leading-relaxed text-muted md:text-[18px];
   }
-  /* Подчертани думи: чисто бяло, удебелени. За да изпъкнат, останалата част
-     от заглавие с подчертана дума е в по-приглушен светъл тон. */
+  /* Заглавията са изцяло в един цвят. .hl бележи втората част, ако някога пак я различаваме. */
   .hl {
-    @apply font-black text-hl;
-  }
-  :is(h1, h2):has(.hl) {
-    color: var(--color-label);
+    color: inherit;
   }
   .btn {
     @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent px-[26px] py-[16px] text-base font-extrabold text-bg no-underline;

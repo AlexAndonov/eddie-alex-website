@@ -3,7 +3,7 @@ import type { Locale } from './index';
 
 export const checklist = {
   en: {
-    meta: { title: 'Check your website in 5 minutes — Summit', description: '10 things to check on your website today. Free, no email needed.' },
+    meta: { title: 'Check your website in 5 minutes — ALED', description: '10 things to check on your website today. Free, no email needed.' },
     title: 'Check your website in 5 minutes.',
     lead: 'Take your phone, open your website and tick what is already in place.',
     teaser: { text: '10 things you can look at today. Free, no email needed.', link: 'Open the checklist' },
@@ -25,7 +25,7 @@ export const checklist = {
     note: '20-minute call. No commitment at all.',
   },
   bg: {
-    meta: { title: 'Проверете сайта си за 5 минути — Summit', description: '10 неща, които да проверите в сайта си още днес. Безплатно и без имейл.' },
+    meta: { title: 'Проверете сайта си за 5 минути — ALED', description: '10 неща, които да проверите в сайта си още днес. Безплатно и без имейл.' },
     title: 'Проверете сайта си за 5 минути.',
     lead: 'Вземете телефона си, отворете сайта и отметнете това, което вече е наред.',
     teaser: { text: '10 неща, които може да погледнете още днес. Безплатно и без имейл.', link: 'Към списъка' },
