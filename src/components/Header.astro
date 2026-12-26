@@ -3,13 +3,21 @@ import { linker, navKeys, routeFromPath, toLocale, ui } from '../i18n';
 import LangSwitch from './LangSwitch.astro';
 import Logo from './Logo.astro';
 
+// overlay: съдържанието минава зад плаващото меню (Hero-то на началната страница)
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+
 const to = linker(Astro.currentLocale);
 const t = ui[toLocale(Astro.currentLocale)];
 const current = routeFromPath(Astro.url.pathname);
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-  <div class="wrap flex items-center justify-between gap-4 py-3">
+<!-- Меню, което „пада“ от горния ръб: заоблени са само долните ъгли. Мястото му е 88px. -->
+<header class:list={['pointer-events-none sticky top-0 z-40 mx-auto h-[88px] w-full max-w-[1224px] px-3', overlay && '-mb-[88px]']}>
+  <div class="pointer-events-auto rounded-b-[22px] border border-t-0 border-edge-strong bg-surface/95 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] backdrop-blur-lg">
+  <div class="flex items-center justify-between gap-4 px-3 py-2.5 short:py-2 xl:px-6">
     <a href={to('home')} class="no-underline" aria-label={`Summit marketing agency — ${t.home}`}>
       <Logo />
     </a>
@@ -26,7 +34,7 @@ const current = routeFromPath(Astro.url.pathname);
 
     <div class="flex items-center gap-2 sm:gap-4">
       <LangSwitch />
-      <a href={to('contact')} class="btn px-[22px]! py-3! text-[15px]! hidden whitespace-nowrap sm:inline-flex">{t.cta}</a>
+      <a href={to('contact')} class="btn px-[22px]! py-3! text-[15px]! short:py-2.5! hidden whitespace-nowrap sm:inline-flex">{t.cta}</a>
       <button
         type="button"
         class="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink lg:hidden"
@@ -42,7 +50,7 @@ const current = routeFromPath(Astro.url.pathname);
     </div>
   </div>
 
-  <nav id="mobile-nav" aria-label={t.mobileNav} class="wrap hidden flex-col gap-1 pb-5 lg:hidden" data-menu>
+  <nav id="mobile-nav" aria-label={t.mobileNav} class="hidden flex-col gap-1 border-t border-edge-strong px-3 pt-3 pb-4 lg:hidden" data-menu>
     {navKeys.map((key) => (
       <a
         href={to(key)}
@@ -52,6 +60,7 @@ const current = routeFromPath(Astro.url.pathname);
     ))}
     <a href={to('contact')} class="btn mt-2">{t.cta}</a>
   </nav>
+  </div>
 </header>
 
 <script>

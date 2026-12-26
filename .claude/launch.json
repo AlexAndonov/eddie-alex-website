@@ -4,7 +4,24 @@
     {
       "name": "astro-dev",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["./node_modules/astro/astro.js", "dev", "--port", "4321"],
+      "runtimeArgs": [
+        "./node_modules/astro/astro.js",
+        "dev",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "astro-phone",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "./node_modules/astro/astro.js",
+        "dev",
+        "--host",
+        "--port",
+        "4321"
+      ],
       "port": 4321
     }
   ]

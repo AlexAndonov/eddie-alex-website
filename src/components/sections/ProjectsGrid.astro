@@ -13,7 +13,7 @@ const to = linker(Astro.currentLocale);
 <section class="section">
   <div class="wrap">
     {teaser && (
-      <div class="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16 short:mb-8">
         <h2 class="h2 mb-0!">Наша работа</h2>
         <a href={to('projects')} class="link">Всички проекти</a>
       </div>
@@ -24,12 +24,13 @@ const to = linker(Astro.currentLocale);
           <div class:list={[
             'placeholder overflow-hidden transition-[border-color] duration-300 group-hover:border-edge-strong',
             teaser && i === 1 ? 'aspect-[4/3] md:aspect-square' : 'aspect-[4/3]',
+            'short:aspect-auto short:h-[310px]',
           ]}>Скрийншот на проекта</div>
-          <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <div class="mt-5 flex short:mt-4 flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <p class="text-[22px] font-bold tracking-[-0.015em]">{p.name}</p>
             <p class="text-sm text-muted">{p.niche}</p>
           </div>
-          <p class="p mt-2 max-w-[52ch]">{p.text}</p>
+          <p class="p mt-2 max-w-[52ch] short:mt-1 short:text-[15px] short:leading-normal">{p.text}</p>
         </article>
       ))}
     </div>

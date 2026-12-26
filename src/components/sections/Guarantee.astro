@@ -11,9 +11,9 @@ const to = linker(Astro.currentLocale);
 const t = guarantee[toLocale(Astro.currentLocale)];
 ---
 
-<section class="pb-[64px] md:pb-[96px]">
+<section class:list={['pb-[64px] md:pb-[80px] short:pb-[80px]', link && 'pt-[64px] md:pt-[80px] short:pt-[80px]']}>
   <div class="wrap">
-    <div class="flex flex-wrap items-center gap-12 rounded-3xl bg-cream p-[clamp(28px,4.5vw,64px)] text-brand">
+    <div class="flex flex-wrap items-center gap-12 rounded-3xl bg-cream p-[clamp(28px,4.5vw,64px)] short:p-12 text-brand">
       <div class="min-w-0 flex-[1_1_520px]">
         <h2 class="mb-[18px] text-[clamp(28px,3.3vw,44px)] leading-[1.06] font-black tracking-[-0.025em] text-brand">
           {t.title}
@@ -26,7 +26,7 @@ const t = guarantee[toLocale(Astro.currentLocale)];
       <ol class="flex min-w-0 flex-[0_1_300px] list-none flex-col gap-2.5 p-0">
         {t.steps.map((s, i) => (
           <li class="flex items-center gap-3.5 rounded-[14px] bg-brand px-5 py-[18px] text-cream">
-            <b class="text-xl text-mint">{i + 1}</b>{s}
+            <b class="text-xl">{i + 1}</b>{s}
           </li>
         ))}
       </ol>

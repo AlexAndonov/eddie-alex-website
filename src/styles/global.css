@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* short: = лаптоп с нисък екран (напр. 1920×1080 със 150% увеличение в Windows ≈ 1280×585).
+   Там съдържанието на всяка секция се вижда цяло под менюто (≈520px), а празното място около него остава щедро. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 860px));
+
 /* Дизайн токени — Вариант 2Б (тъмен с лайм) */
 @theme {
   --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
@@ -38,7 +42,7 @@
   html {
     color-scheme: only dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: 104px;
   }
   body {
     @apply bg-bg text-ink font-sans antialiased;
@@ -97,6 +101,58 @@
   }
 }
 
+/* Светла секция (мръсно бяло): <div class="on-light"> около секцията.
+   Открояваща се карта: class="card-invert bg-bg" на самата карта. В тъмна секция е мръсно бяла,
+   в светла секция е тъмнозелена. И двете сменят цветовете на текста вътре. Бутоните остават лайм навсякъде. */
+@layer utilities {
+  .on-light,
+  .card-invert {
+    --color-ink: #0c1812;
+    --color-soft: #1b3024;
+    --color-label: #3a6650;
+    --color-muted: #435a4d;
+    --color-mint: #1c5a3a;
+    --color-hl: #0c1812;
+    color: var(--color-ink);
+  }
+  .on-light {
+    --color-bg: #f2f2ee; /* мръсно бяло */
+    --color-surface: #fafaf7;
+    --color-raised: #ffffff;
+    --color-line: #d9ddd5;
+    --color-edge: #d0d6cd;
+    --color-edge-strong: #aebfb3;
+    /* кутията с гаранцията */
+    --color-cream: #1c3829;
+    --color-brand: #f2f2ee;
+    --color-brand-text: #c8d3cb;
+  }
+  .card-invert {
+    --color-bg: #f2f2ee;
+    --color-line: #d9ddd5;
+    --color-edge: #d0d6cd;
+    --color-edge-strong: #aebfb3;
+  }
+  .on-light .card-invert {
+    --color-bg: #1c3829;
+    --color-ink: #f4f1e8;
+    --color-soft: #dce3dd;
+    --color-label: #c8d3cb;
+    --color-muted: #c0ccc4;
+    --color-hl: #ffffff;
+    --color-mint: #bfe3c9;
+    --color-line: #2e4a39;
+    --color-edge: #2e4a39;
+    --color-edge-strong: #456552;
+  }
+  .on-light > section {
+    background-color: var(--color-bg);
+  }
+  .on-light .btn {
+    color: #0c1812;
+  }
+}
+
 @keyframes intro {
   from {
     opacity: 0;
@@ -115,7 +171,7 @@
     @apply mx-auto w-full max-w-[1200px] px-6;
   }
   .section {
-    @apply border-t border-line py-[64px] md:py-[96px];
+    @apply border-t border-line py-[64px] md:py-[80px] short:pt-[96px] short:pb-[80px];
   }
   .eyebrow {
     @apply mb-5 inline-flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.1em] text-label;
@@ -125,10 +181,10 @@
     @apply size-2 shrink-0 rounded-full bg-mint;
   }
   .h2 {
-    @apply mb-5 max-w-[840px] text-[clamp(30px,3.3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.025em] text-ink;
+    @apply mb-5 max-w-[840px] text-[clamp(30px,3.3vw,44px)] leading-[1.08] font-extrabold tracking-[-0.025em] text-ink short:text-[36px];
   }
   .display {
-    @apply text-[clamp(40px,5.4vw,76px)] leading-[1] font-black tracking-[-0.025em];
+    @apply text-[clamp(40px,5.4vw,76px)] leading-[1] font-black tracking-[-0.025em] short:text-[58px];
   }
   .lead {
     @apply max-w-[640px] text-[17px] leading-relaxed text-muted md:text-[18px];

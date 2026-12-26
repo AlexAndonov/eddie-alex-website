@@ -4,7 +4,7 @@ const { items, label } = Astro.props as { items: string[]; label: string };
 ---
 
 <div class="border-t border-line bg-deep">
-  <ul class="wrap flex list-none flex-wrap items-center gap-x-8 gap-y-3 py-6 sm:justify-between" aria-label={label}>
+  <ul class="wrap flex list-none flex-wrap items-center gap-x-8 gap-y-3 py-6 short:py-5 sm:justify-between" aria-label={label}>
     {items.map((item) => (
       <li class="text-[15px] font-semibold text-label lg:text-base">
         {item}

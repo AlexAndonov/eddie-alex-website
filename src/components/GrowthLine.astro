@@ -1,8 +1,9 @@
 ---
 // Декоративна линия на растежа зад снимката в Hero-то. Изчертава се веднъж при зареждане.
+// На телефон заема само долната част на Hero-то, за да излиза иззад снимката, а не през текста.
 ---
 
-<div class="growth pointer-events-none absolute inset-0 -z-10 hidden lg:block" aria-hidden="true">
+<div class="growth pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[620px] lg:top-[88px] lg:h-auto" aria-hidden="true">
   <svg class="size-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
     <defs>
       <linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1">

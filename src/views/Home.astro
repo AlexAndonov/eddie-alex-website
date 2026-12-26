@@ -21,11 +21,11 @@ const { meta, hero } = home[locale];
 ---
 
 <Base title={meta.title} description={meta.description}>
-  <Header />
+  <Header overlay />
 
   <main id="main">
     <!-- HERO: асиметричен — текст вляво, вие двамата вдясно -->
-    <section class="relative isolate overflow-hidden pt-10 pb-[64px] md:pt-14 md:pb-[80px]">
+    <section class="relative isolate overflow-hidden pt-[128px] pb-[64px] md:pt-[136px] md:pb-[80px] short:pt-[112px] short:pb-[52px]">
       <GrowthLine />
       <div class="wrap grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
@@ -57,11 +57,12 @@ const { meta, hero } = home[locale];
 
     <ServicesStrip {...hero.strip} />
 
-    <Pillars />
+    <!-- Бели и тъмни секции се редуват, за да се вижда къде започва нова тема -->
+    <div class="on-light"><Pillars /></div>
     <ServicesRows />
-    <ChecklistTeaser />
+    <div class="on-light"><ChecklistTeaser /></div>
     <ProjectsGrid teaser />
-    <Guarantee link />
+    <div class="on-light"><Guarantee link /></div>
     <CtaBanner />
   </main>
 

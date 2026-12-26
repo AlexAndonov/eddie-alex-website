@@ -1,46 +1,49 @@
 ---
-// Трите стълба като свързан поток: Привличане → Превръщане → Задържане.
-// Линията отгоре се „изчертава“ веднъж, когато секцията влезе в екрана.
+// Проучването е основата отгоре, от него тръгват 3-те неща, а линиите им се събират в подобряването.
 import { toLocale } from '../../i18n';
 import { pillars } from '../../i18n/pillars';
 
 const t = pillars[toLocale(Astro.currentLocale)];
 ---
 
-<section class="border-t border-line bg-surface py-[64px] md:py-[96px]">
+<section class="border-t border-line bg-surface py-[64px] md:py-[80px] short:pt-[96px] short:pb-[80px]">
   <div class="wrap">
-    <h2 class="h2 max-w-[900px]!">
+    <h2 class="h2 mx-auto max-w-[900px]! text-center">
       <span class="block text-balance">{t.title}</span>{' '}
       <span class="hl block text-balance">{t.highlight}</span>
     </h2>
 
-    <div class="relative mt-12 md:mt-16" data-reveal>
-      <div class="pillar-line absolute top-[7px] right-0 left-0 hidden h-px bg-edge-strong md:block" aria-hidden="true">
-        <span class="block h-px origin-left bg-mint"></span>
+    <div class="flow mt-10 md:mt-12 short:mt-7" data-reveal>
+      <div class="card-invert rounded-[20px] bg-bg p-6 md:px-9 md:py-8 short:py-5">
+        <h3 class="mb-2.5 text-[clamp(22px,2.1vw,28px)] leading-[1.15] font-bold tracking-[-0.02em] short:mb-1.5 short:text-[22px]">{t.first.title}</h3>
+        <p class="max-w-[68ch] text-[17px] leading-relaxed text-soft md:text-lg short:max-w-none short:text-base">{t.first.text}</p>
       </div>
-      <ol class="grid list-none gap-12 p-0 md:grid-cols-3 md:gap-10">
+
+      <ol class="grid list-none p-0 md:grid-cols-3 md:gap-10">
         {t.items.map((p, i) => (
-          <li class="relative">
-            <span class="relative z-10 mb-8 hidden size-[15px] rounded-full border-2 border-mint bg-surface md:block" aria-hidden="true"></span>
-            <p class="mb-3 text-sm font-semibold text-muted">{t.step(i + 1)}</p>
-            <p class="mb-4 text-[clamp(28px,2.8vw,38px)] leading-none font-extrabold tracking-[-0.025em]">{p.title}</p>
-            <p class="p max-w-[34ch]">{p.text}</p>
+          <li class="relative grid grid-cols-[22px_1fr] content-start items-center gap-x-5 px-6 pt-9 last:pb-9 md:pt-12 md:pr-0 md:pb-12 md:pl-9 short:pt-8 short:pb-8">
+            <!-- Непрекъсната линия: от проучването, през цифрата, до последната кутия -->
+            <span class="stem absolute top-0 bottom-0 left-6 w-px bg-mint/60 md:left-9" style={`--n: ${i}`} aria-hidden="true"></span>
+            <span class="card-invert relative -ml-[21px] flex size-[43px] items-center justify-center rounded-full bg-bg text-lg font-bold" aria-hidden="true">{i + 1}</span>
+            <h3 class="text-[clamp(28px,2.8vw,38px)] leading-none font-bold tracking-[-0.025em] short:text-[28px]">{p.title}</h3>
+            <p class="p col-start-2 mt-1.5 max-w-[38ch] md:mt-2.5 md:text-[17px] short:mt-1.5 short:text-base short:leading-normal">{p.text}</p>
           </li>
         ))}
       </ol>
+
+      <div class="rounded-[20px] border-[1.5px] border-mint p-6 md:px-9 md:py-8 short:py-5">
+        <h3 class="mb-2.5 text-[clamp(22px,2.1vw,28px)] leading-[1.15] font-bold tracking-[-0.02em] short:mb-1.5 short:text-[22px]">{t.last.title}</h3>
+        <p class="max-w-[68ch] text-[17px] leading-relaxed text-soft md:text-lg short:max-w-none short:text-base">{t.last.text}</p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .pillar-line span {
-    transform: scaleX(1);
+  .stem { transform-origin: top; }
+  :global(.js) .flow .stem {
+    transform: scaleY(0);
+    transition: transform 0.7s var(--ease-out-expo) calc(0.35s + var(--n) * 0.15s);
   }
-  :global(.js) [data-reveal] .pillar-line span {
-    transform: scaleX(0);
-    transition: transform 1.6s var(--ease-out-expo) 0.2s;
-  }
-  :global(.js) [data-reveal].is-in .pillar-line span {
-    transform: scaleX(1);
-  }
+  :global(.js) .flow.is-in .stem { transform: scaleY(1); }
 </style>
